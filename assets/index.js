@@ -241,15 +241,15 @@
       proseEl.innerHTML =
         '<div class="xray-runs">' +
         '<span class="run-pill"><span class="run-tag">可写</span>调查发现，桥梁日常维护中持续可见</span>' +
-        '<span class="run-pill locked" data-hover-tip="加粗 run（bold=True）锁定不动"><span class="run-tag">加粗锁定</span>地方性知识</span>' +
+        '<span class="run-pill locked" data-hover-tip="加粗 run 锁定不动"><span class="run-tag">加粗锁定</span>地方性知识</span>' +
         '<span class="run-pill"><span class="run-tag">可写</span>的作用，既有文献对此讨论较少</span>' +
-        '<span class="run-pill locked-sup" data-hover-tip="上标 run（superscript=True）锁定不动"><span class="run-tag">上标锁定</span>[1]</span>' +
+        '<span class="run-pill locked-sup" data-hover-tip="上标 run 锁定不动"><span class="run-tag">上标锁定</span>[1]</span>' +
         '<span class="run-pill"><span class="run-tag">可写</span>。</span>' +
         '</div>';
     }
     if (hashEl) {
       var code = sentChoices[0] === 'cand' && sentChoices[1] === 'cand' ? '006b9d46' : (sentChoices[0] === 'orig' && sentChoices[1] === 'orig' ? 'e41c7a90' : '8b32f019');
-      hashEl.textContent = '快照校验 · sha256: ' + code + '…';
+      hashEl.textContent = 'sha256: ' + code + '…';
     }
   }
 
@@ -284,7 +284,7 @@
       stampBadge.classList.remove('is-stamped');
       void stampBadge.offsetWidth;
       stampBadge.classList.add('is-stamped');
-      if (hashEl) hashEl.textContent = '导出就绪 · sha256: 006b9d464b03fa2e（含加粗与上标）';
+      if (hashEl) hashEl.textContent = '导出就绪 · sha256: 006b9d464b03fa2e';
       playStamp();
     });
   }
@@ -294,7 +294,6 @@
   var scrollFill = document.getElementById('scroll-fill');
   var flowFill = document.getElementById('flow-rail-fill');
   var rulerNum = document.getElementById('ruler-num');
-  var rulerName = document.getElementById('ruler-name');
   var flowSection = document.getElementById('flow');
 
   function updateScroll() {
@@ -324,9 +323,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           var num = entry.target.getAttribute('data-section');
-          var lbl = entry.target.getAttribute('data-label');
           if (num && rulerNum) rulerNum.textContent = num;
-          if (lbl && rulerName) rulerName.textContent = lbl;
           if (entry.target === flowSection && flowFill) {
             flowFill.style.setProperty('--flow-p', '1');
           }
@@ -359,10 +356,6 @@
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     });
-  });
-
-  document.querySelectorAll('details.faq-item').forEach(function (det) {
-    det.addEventListener('toggle', function () { playSwitch(); });
   });
 
   var cursorEl = document.getElementById('proof-cursor');
@@ -416,7 +409,7 @@
     }, { passive: true });
 
     document.addEventListener('mouseover', function (e) {
-      var interactive = e.target && e.target.closest ? e.target.closest('button, a, summary, .zoomable, .tok-lock, .tok-sup') : null;
+      var interactive = e.target && e.target.closest ? e.target.closest('button, a, .zoomable, .tok-lock, .tok-sup') : null;
       if (interactive) playHover();
     });
 
@@ -449,68 +442,22 @@
   if (lbClose && lb) lbClose.addEventListener('click', function () { playSwitch(); lb.close(); });
   if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
 
-  /* ---------- 8. 正式版申请开通（mailto + 复制模板 + 本地草稿备份） ---------- */
-  var f = document.getElementById('signup-form');
-  var note = document.getElementById('signup-note');
-  var copyBtn = document.getElementById('copy-apply-btn');
-
-  function collectForm() {
-    var data = {};
-    if (!f) return data;
-    new FormData(f).forEach(function (v, k) { data[k] = String(v || '').trim(); });
-    return data;
-  }
-
-  function buildBody(data) {
-    return [
-      '称呼：' + (data.name || '（未填）'),
-      '联系方式：' + (data.contact || '（未填）'),
-      '使用场景：' + (data.scene || '中文学术写作'),
-      '稿件情况与需求：' + (data.note || '（待补充）')
-    ].join('\n');
-  }
-
-  if (copyBtn && note) {
+  /* ---------- 8. 复制联系邮箱 ---------- */
+  var copyBtn = document.getElementById('copy-email-btn');
+  var copyStatus = document.getElementById('copy-status');
+  if (copyBtn && copyStatus) {
     copyBtn.addEventListener('click', function () {
-      var data = collectForm();
-      var txt = '主题：申请开通文语账号\n' + buildBody(data);
-      note.classList.remove('notice-ok', 'notice-err');
+      var email = '1502697204@qq.com';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () {
-          note.textContent = '已复制申请模板，请直接粘贴发送至 1502697204@qq.com。';
-          note.classList.add('notice-ok');
+        navigator.clipboard.writeText(email).then(function () {
+          copyStatus.textContent = '已复制';
           playConfirm();
         }).catch(function () {
-          note.textContent = '无法自动写入剪贴板，请直接发邮件至 1502697204@qq.com。';
+          copyStatus.textContent = email;
         });
       } else {
-        note.textContent = '当前环境不支持一键复制，请直接发邮件至 1502697204@qq.com。';
+        copyStatus.textContent = email;
       }
-    });
-  }
-
-  if (f && note) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var data = collectForm();
-      note.classList.remove('notice-ok', 'notice-err');
-      if (!data.name || !data.contact) {
-        note.textContent = '请填写称呼与联系方式（也可直接发邮件至 1502697204@qq.com）。';
-        note.classList.add('notice-err');
-        return;
-      }
-      try {
-        var all = JSON.parse(localStorage.getItem('wenyu_demo_signups') || '[]');
-        all.push(Object.assign(data, { at: new Date().toISOString() }));
-        localStorage.setItem('wenyu_demo_signups', JSON.stringify(all));
-      } catch (err) {}
-      var mailUrl = 'mailto:1502697204@qq.com?subject=' +
-        encodeURIComponent('申请开通文语账号 - ' + data.name) +
-        '&body=' + encodeURIComponent(buildBody(data));
-      note.innerHTML = '已生成邮件草稿并准备呼出邮箱客户端；若未自动跳转，请发邮件至 <a href="mailto:1502697204@qq.com">1502697204@qq.com</a>。';
-      note.classList.add('notice-ok');
-      playConfirm();
-      window.location.href = mailUrl;
     });
   }
 })();

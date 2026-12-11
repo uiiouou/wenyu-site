@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文语 · 中文学术文稿逐段改写与审核</title>
-<meta name="description" content="文语是一款面向中文学术文稿的逐段改写与审校工具：导入检测报告定位高风险段落、行内差异比较、人工逐段审核、原位保留 Word 加粗与上标后导出。">
+<meta name="description" content="文语面向中文学术文稿：导入检测报告、逐段比较、人工审核、原位保留 Word 格式导出。">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231B1B1B%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/tokens.css">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://wenyutext.site/">
 <meta property="og:image" content="https://wenyutext.site/assets/workspace.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/index.css?v=b44eddd9">
+<link rel="stylesheet" href="assets/index.css?v=e3812842">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
 <div class="intro-curtain halftone" id="intro-curtain" role="dialog" aria-modal="true" aria-label="开场校对演示">
   <div class="intro-sheet">
     <div class="intro-head">
-      <span>文语 · WENYU PROOFREAD STUDIO · TC <span id="intro-tc">00:00</span></span>
+      <span>文语 · WENYU STUDIO · TC <span id="intro-tc">00:00</span></span>
       <button class="intro-skip" id="intro-skip" type="button">SKIP 跳过 [Esc]</button>
     </div>
     <div class="intro-line">
@@ -40,11 +40,11 @@
   <div class="topbar-inner">
     <a class="brand" href="index.html"><span class="brand-mark">文</span>文语</a>
     <nav class="nav" aria-label="主导航">
-      <a href="#features">功能</a><a href="#scenarios">场景</a><a href="#shots">界面</a><a href="#flow">流程</a><a href="#faq">常见问题</a><a href="notes.html">说明</a>
+      <a href="#features">功能</a><a href="#shots">界面</a><a href="#flow">流程</a><a href="notes.html">说明</a>
     </nav>
     <span class="spacer"></span>
-    <span class="ruler-chip" id="section-ruler" aria-live="polite"><b id="ruler-num">01</b> / 07 · <span id="ruler-name">审阅台</span></span>
-    <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" data-cursor="声效" data-hover-tip="默认静音；开启后使用原生 Web Audio 合成轻叩声效，无外部音频请求。">
+    <span class="ruler-chip" id="section-ruler" aria-live="polite"><b id="ruler-num">01</b> / 05</span>
+    <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" data-cursor="声效" data-hover-tip="默认静音；开启后合成轻叩反馈音。">
       <span class="sound-dot" aria-hidden="true"></span>
       <span id="sound-label">声效：关</span>
     </button>
@@ -53,26 +53,19 @@
   <div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scroll-fill"></div></div>
 </header>
 
-<section class="hero halftone" id="hero" data-section="01" data-label="审阅台">
+<section class="hero halftone" id="hero" data-section="01">
   <canvas id="hero-field" aria-hidden="true"></canvas>
   <div class="wrap-narrow hero-inner hero-grid">
     <div>
-      <div class="kicker">中文学术写作 · 逐段改写与审校</div>
-      <h1 class="display">不是一键改写，<br>而是<em>逐段可核对</em>的修改。</h1>
-      <p class="lead">文语面向中文学位论文与期刊稿件：读取第三方检测报告定位高风险段落，逐段给出学术表达建议，原位保留 Word 中的加粗术语、上标引用与复杂结构，所有改动经你本人确认后才写入导出文件。</p>
-      <div class="trust-bar" aria-label="隐私与边界承诺">
-        <span class="trust-pill" data-hover-tip="上传文稿与改写记录绝不用于训练任何公共模型。"><span class="trust-dot" aria-hidden="true"></span>不用于模型训练</span>
-        <span class="trust-pill" data-hover-tip="生成时只发送你选中的单个段落，不发送整篇论文或完整报告。"><span class="trust-dot" aria-hidden="true"></span>仅单段处理，不传全文</span>
-        <span class="trust-pill" data-hover-tip="默认保留 7 天自动清理，可随时手动彻底删除文档与导出文件。"><span class="trust-dot" aria-hidden="true"></span>7 天自动清理，随时可删</span>
-      </div>
+      <h1 class="display">逐段改写，<br><em>逐段可核对</em>。</h1>
+      <p class="lead">面向中文学术文稿：保留 Word 加粗术语与上标引用，每一处改动经你确认才写入。</p>
       <div class="hero-actions">
         <a class="btn primary btn-measure" href="#apply" data-size="112×42" data-cursor="开通">申请开通</a>
-        <a class="btn btn-measure" href="#features" data-size="128×42" data-cursor="能力">查看核心能力</a>
+        <a class="btn btn-measure" href="notes.html" data-size="112×42" data-cursor="说明">使用说明</a>
       </div>
-      <p class="hero-foot-meta">右侧为在线互动校对台（使用虚构示例段落）：可切换「行内 Diff」「逐句合成」与「格式 X 光」，直观体验如何只改表达不动术语与上标。</p>
     </div>
 
-    <aside class="sandbox" id="proofread-sandbox" aria-label="交互式校对沙盒">
+    <aside class="sandbox" id="proofread-sandbox" aria-label="交互式校对台">
       <div class="sandbox-head">
         <div class="sandbox-title">
           <span>微缩校对台</span>
@@ -88,292 +81,156 @@
       <div class="sandbox-body">
         <div id="compose-bar" class="compose-controls" hidden>
           <div class="compose-row">
-            <span>第 1 句（导入背景）</span>
+            <span>第 1 句</span>
             <div class="compose-toggle" role="group" aria-label="第 1 句版本">
-              <button class="compose-btn" type="button" data-sent="0" data-choice="orig" aria-pressed="false">保留原文</button>
-              <button class="compose-btn" type="button" data-sent="0" data-choice="cand" aria-pressed="true">采用改写</button>
+              <button class="compose-btn" type="button" data-sent="0" data-choice="orig" aria-pressed="false">原文</button>
+              <button class="compose-btn" type="button" data-sent="0" data-choice="cand" aria-pressed="true">改写</button>
             </div>
           </div>
           <div class="compose-row">
-            <span>第 2 句（含加粗术语与上标）</span>
+            <span>第 2 句（含加粗与上标）</span>
             <div class="compose-toggle" role="group" aria-label="第 2 句版本">
-              <button class="compose-btn" type="button" data-sent="1" data-choice="orig" aria-pressed="false">保留原文</button>
-              <button class="compose-btn" type="button" data-sent="1" data-choice="cand" aria-pressed="true">采用改写</button>
+              <button class="compose-btn" type="button" data-sent="1" data-choice="orig" aria-pressed="false">原文</button>
+              <button class="compose-btn" type="button" data-sent="1" data-choice="cand" aria-pressed="true">改写</button>
             </div>
           </div>
         </div>
 
         <div class="sandbox-prose" id="sandbox-prose" aria-live="polite"></div>
 
-        <div class="guard-strip" aria-label="保真守卫检查项">
-          <span class="guard-chip" data-hover-tip="阿拉伯数字与度量单位数量一致">数字单位 ✓</span>
-          <span class="guard-chip" data-hover-tip="分句语境下的引用编号锚点未串位">引用锚点 ✓</span>
-          <span class="guard-chip" data-hover-tip="排除“不同/不断”等伪否定后的否定词守恒">否定辖域 ✓</span>
-          <span class="guard-chip" data-hover-tip="“可能/尚需/试点样本”等限定词未丢失">限定词 ✓</span>
-          <span class="guard-chip" data-hover-tip="加粗“地方性知识”与上标“[1]”独立 run 锁定">加粗/上标 ✓</span>
-        </div>
+        <span class="guard-line" data-hover-tip="自动比对数字单位、分句引用锚点、否定词、限定词与加粗/上标 run。">数字 · 引用 · 否定 · 格式 已核验 ✓</span>
       </div>
 
       <div class="sandbox-foot">
         <div>
-          <div class="hash-readout" id="sandbox-hash">快照校验 · sha256: 006b9d46…</div>
+          <div class="hash-readout" id="sandbox-hash">sha256: 006b9d46…</div>
           <div class="stamp-badge" id="stamp-badge">已核对 · 可写回</div>
         </div>
-        <button class="btn primary btn-measure" id="stamp-btn" type="button" data-size="144×42" data-cursor="盖章" data-hover-tip="本地交互演示：模拟人工确认无误后盖章并锁定期望导出快照。">模拟采纳并盖章</button>
+        <button class="btn primary btn-measure" id="stamp-btn" type="button" data-size="144×42" data-cursor="盖章">模拟采纳并盖章</button>
       </div>
     </aside>
   </div>
 </section>
 
-<section class="metrics-band" aria-label="工程指标速览">
+<section class="metrics-band" aria-label="核心指标">
   <div class="wrap-narrow metrics-grid" data-reveal>
-    <div class="metric-card" data-hover-tip="覆盖内容控件、修订、脚注、超链接、公式、智能标记等 26 类 Word 结构的锁定保护。">
+    <div class="metric-card" data-hover-tip="锁定内容控件、修订、脚注、超链接、公式、智能标记等 26 类结构。">
       <div class="metric-num"><b data-count="26">26</b><span>类</span></div>
-      <div class="metric-label">Word 结构能力锁定（整段保护与映射）</div>
+      <div class="metric-label">Word 结构锁定</div>
     </div>
-    <div class="metric-card" data-hover-tip="整段可写、run 级映射（保留加粗/上标）、整段保护三层分级，避免静默破坏排版。">
+    <div class="metric-card" data-hover-tip="整段可写、run 级映射、整段保护三层判定。">
       <div class="metric-num"><b data-count="3">3</b><span>层</span></div>
-      <div class="metric-label">DOCX 写回判定（整段 / run / 保护）</div>
+      <div class="metric-label">DOCX 写回判定</div>
     </div>
-    <div class="metric-card" data-hover-tip="学术表达提示模块基于纯本地词汇与否定辖域规则运行，0 额外模型调用、不额外扣费。">
+    <div class="metric-card" data-hover-tip="学术表达审阅提示基于纯本地规则，不消耗额度。">
       <div class="metric-num"><b data-count="0">0</b><span>token</span></div>
-      <div class="metric-label">本地审阅提示额外模型消耗</div>
+      <div class="metric-label">本地表达提示</div>
     </div>
-    <div class="metric-card" data-hover-tip="所有上传文稿与导出快照默认 7 天自动清理，用户亦可随时手动删除并即时销毁。">
+    <div class="metric-card" data-hover-tip="默认 7 天自动清理，可随时手动销毁文档与导出快照。">
       <div class="metric-num"><b data-count="7">7</b><span>天</span></div>
-      <div class="metric-label">默认保留上限（支持随时提前销毁）</div>
+      <div class="metric-label">自动清理周期</div>
     </div>
   </div>
 </section>
 
-<section class="band" id="features" data-section="02" data-label="核心能力">
+<section class="band" id="features" data-section="02">
   <div class="wrap-narrow">
     <div class="sec-head">
       <h2 class="sec">核心功能</h2>
-      <span class="sec-idx">02 / 07 · CAPABILITIES</span>
+      <span class="sec-idx">02 / 05</span>
     </div>
-    <p class="sub">把改写拆成「定位—对比—核对—导出」四个可验证环节，守住数字、引用、学术限定与原稿格式。</p>
     <div class="bento" data-reveal>
-      <article class="card card-ink halftone-dark span-7" data-hover-tip="经文档默认→段落样式→字符样式→直接格式四层计算有效格式，避免误伤继承加粗。">
-        <span class="tag ok">格式引擎</span>
+      <article class="card card-ink halftone-dark span-7" data-hover-tip="计算文档默认→段落样式→字符样式→直接格式四层有效格式，避免误伤继承加粗。">
         <h3>Word 格式保护 · run 级映射</h3>
-        <p>含公式、超链接、域、修订、宏或内容控件的段落整段保留原文；对加粗术语与上标引用走 run 级重排映射，只改非保护文本。</p>
-        <div class="bento-pills">
-          <span class="bento-pill">26 类结构锁定</span>
-          <span class="bento-pill">有效格式四层计算</span>
-          <span class="bento-pill">同决策导出逐字节一致</span>
-        </div>
+        <p>公式、脚注与修订整段锁定；加粗术语与上标引用走 run 级映射，只改非保护文本。</p>
       </article>
 
-      <article class="card card-accent span-5" data-hover-tip="检查数字、单位、引用分句绑定、限定词、伪否定过滤与 55% 二字词覆盖率，防止语义跑偏。">
-        <span class="tag ok">保真守卫</span>
-        <h3>逐段改写 + 硬性保真校验</h3>
-        <p>每次聚焦单段给出一个精修候选，自动核验数字单位、分句引用绑定、限定词、否定辖域与引号成对；严禁新增事实或虚构文献。</p>
+      <article class="card card-accent span-5" data-hover-tip="严禁新增原文没有的事实、数据或参考文献；检查 55% 二字词覆盖率与引号成对。">
+        <h3>保真守卫</h3>
+        <p>自动核对数字单位、分句引用锚点、否定词与限定词，防止改写跑偏。</p>
       </article>
 
-      <article class="card span-4" data-hover-tip="区域标签（如“前部 20%”）不会被当成检测值；缺失项留空，不用 0% 误导。">
-        <span class="tag beta">报告联动</span>
-        <h3>检测报告三区定位</h3>
-        <p>读取文本层 PDF / TXT 报告的全篇值与前、中、后三区比例，优先处理高风险段落；报告与稿件不匹配时不强行定向。</p>
+      <article class="card span-6" data-hover-tip="读取文本层 PDF / TXT 检测报告三区比例；缺失项留空，不拿 0% 误导。">
+        <h3>报告三区定位</h3>
+        <p>导入检测报告前、中、后三区数值，优先处理高风险段落。</p>
       </article>
 
-      <article class="card span-4" data-hover-tip="支持词级行内对比，并可在句级颗粒度混拼原文与改写，合成操作不额外耗额度。">
-        <span class="tag ok">行内审阅</span>
+      <article class="card span-6" data-hover-tip="导出生成固定版本与 SHA-256 哈希，附逐段写入或保护状态说明。">
         <h3>行内差异与逐句合成</h3>
-        <p>词级 LCS 对比原文与改文，删改一目了然；对满意的句子保留改写、存疑的句子一键切回原句。</p>
-      </article>
-
-      <article class="card span-4" data-hover-tip="纯本地规则标出空泛套话、机械连接或断言强度升级（如相关被写成因果），仅供作者审阅参考。">
-        <span class="tag beta">审阅辅助</span>
-        <h3>学术表达提示（可选）</h3>
-        <p>纯本地规则标出空泛套话、机械衔接与断言强度升级，不修改正文、不额外消耗额度。</p>
-      </article>
-
-      <article class="card span-4" data-hover-tip="采纳需显式勾选核对确认；导出时生成不可变快照并校验 SHA-256，附逐段写入或保护说明。">
-        <span class="tag ok">版本可溯</span>
-        <h3>人工审核与导出快照</h3>
-        <p>采纳前确认事实、引用与术语；每次导出生成固定版本与哈希校验，并逐段标明已写入或保留原文。</p>
-      </article>
-
-      <article class="card span-4" data-hover-tip="独立账号与 CSRF 隔离，按段落与微元账本精确结算，中断任务不重复扣费，支持随时一键销毁。">
-        <span class="tag beta">隐私保护</span>
-        <h3>账号隔离与 7 天销毁</h3>
-        <p>文稿仅绑定本人账户访问，默认 7 天自动清理，也可随时手动一键彻底清除文档、候选与导出文件。</p>
-      </article>
-
-      <article class="card span-4" data-hover-tip="完整格式支持范围、规范边界与主体说明详见使用说明与限制页。">
-        <span class="tag">学术边界</span>
-        <h3>不做虚构，不代写</h3>
-        <p>只做表达层优化与格式保真导出，不代写正文、不虚构数据与研究过程，不替代任何第三方平台检测结论。</p>
+        <p>词级高亮删改，支持按句混拼原文与改写，导出附哈希校验。</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="band soft" id="scenarios" data-section="03" data-label="适用场景">
-  <div class="wrap-narrow">
-    <div class="sec-head">
-      <h2 class="sec">适用场景</h2>
-      <span class="sec-idx">03 / 07 · SCENARIOS</span>
-    </div>
-    <p class="sub">针对中文学术文本的真实审校痛点设计，守住学科术语与数据规范。</p>
-    <div class="grid3" data-reveal>
-      <article class="card" data-hover-tip="长篇论文中加粗标题、脚注、交叉引用与公式密集，三层写回判定能最大程度防止排版崩坏。">
-        <div class="scen-num">SCENARIO 01</div>
-        <h3>学位论文初稿精修</h3>
-        <p>适合本硕博毕业论文在送检前做全篇表达自查：拆解多层长定语与模板化过渡，保留公式、表格、参考文献上标与标题样式。</p>
-        <div class="scen-list">重点能力：报告三区定位 · DOCX run 级映射</div>
-      </article>
-      <article class="card" data-hover-tip="中文期刊投稿尤其忌讳限定词丢失与“相关变因果”，保真守卫会逐条拦截此类风险。">
-        <div class="scen-num">SCENARIO 02</div>
-        <h3>期刊投稿与返修润色</h3>
-        <p>优化学术书面语体与句长自然起伏，同时守住统计口径（如百分比、样本量、p 值）、限定边界与否定辖域，不改核心论证方向。</p>
-        <div class="scen-list">重点能力：硬性保真校验 · 断言强度升级提示</div>
-      </article>
-      <article class="card" data-hover-tip="逐句合成让你把“改得更顺的句子”与“必须保留原话的定义句”自由组合。">
-        <div class="scen-num">SCENARIO 03</div>
-        <h3>开题报告与申报书打磨</h3>
-        <p>面对结构严谨的研究设计段落，逐段审阅行内差异并通过逐句合成精细拼接，在不改动专业概念界定前提下提升行文清晰度。</p>
-        <div class="scen-list">重点能力：行内词级 Diff · 逐句合成与快照</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="shots" data-section="04" data-label="界面预览">
+<section class="band soft" id="shots" data-section="03">
   <div class="wrap-narrow">
     <div class="sec-head">
       <h2 class="sec">产品界面</h2>
-      <span class="sec-idx">04 / 07 · INTERFACE</span>
+      <span class="sec-idx">03 / 05</span>
     </div>
-    <p class="sub">以下为真实工作台渲染界面（使用虚构文本示例以保护用户隐私）。点击任意截图可放大查看细节。</p>
     <div class="shots" data-reveal>
-      <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/workspace.png" data-caption="工作台：报告三区优先级、段落生成/审核/写入三态、行内差异">
-        <img src="assets/workspace.png" alt="工作台：段落列表、报告条与落区徽标">
-        <figcaption><span>工作台：报告三区优先级、三态标志、行内差异</span><span class="zoom-hint">点击放大 ↗</span></figcaption>
-      </figure>
-      <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/report.png" data-caption="检测报告：全篇值、三区数值、优先级与依据">
-        <img src="assets/report.png" alt="检测报告页：三区数值与优先级">
-        <figcaption><span>检测报告：全篇值、三区数值与优先级</span><span class="zoom-hint">点击放大 ↗</span></figcaption>
-      </figure>
-    </div>
-    <div class="mobile-shot-wrap" data-reveal>
-      <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/mobile.png" data-caption="移动端：一次只看一段，底部三段操作">
+      <div class="shot-stack">
+        <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/workspace.png" data-caption="工作台：三区优先级、三态状态、行内差异">
+          <img src="assets/workspace.png" alt="工作台：段落列表、报告条与落区徽标">
+          <figcaption><span>工作台 · 行内差异与逐段审校</span><span class="zoom-hint">放大 ↗</span></figcaption>
+        </figure>
+        <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/report.png" data-caption="检测报告：全篇值、三区数值与优先级">
+          <img src="assets/report.png" alt="检测报告页：三区数值与优先级">
+          <figcaption><span>检测报告 · 三区定位视图</span><span class="zoom-hint">放大 ↗</span></figcaption>
+        </figure>
+      </div>
+      <figure class="zoomable" tabindex="0" role="button" data-cursor="放大" data-src="assets/mobile.png" data-caption="移动端：单段专注审校">
         <img src="assets/mobile.png" alt="移动端单段专注界面">
-        <figcaption><span>移动端：一次只看一段，底部三段操作</span><span class="zoom-hint">点击放大 ↗</span></figcaption>
+        <figcaption><span>移动端 · 单段专注视图</span><span class="zoom-hint">放大 ↗</span></figcaption>
       </figure>
     </div>
+    <p class="shot-note">以上为虚构合成文稿在隔离环境的渲染界面，点击图片可放大。</p>
   </div>
 </section>
 
-<section class="band soft" id="flow" data-section="05" data-label="四步流程">
+<section class="band" id="flow" data-section="04">
   <div class="wrap-narrow">
     <div class="sec-head">
       <h2 class="sec">使用流程</h2>
-      <span class="sec-idx">05 / 07 · WORKFLOW</span>
+      <span class="sec-idx">04 / 05</span>
     </div>
-    <p class="sub">流程里没有“一键黑盒替换”，每一步都透明可控、可回退、可核对。</p>
-    <div class="flow-wrap" data-reveal>
+    <div data-reveal>
       <div class="flow-rail" aria-hidden="true"><div class="flow-rail-fill" id="flow-rail-fill"></div></div>
       <ol class="flow">
-        <li data-hover-tip="原稿存为不可变版本，并先完成 DOCX 结构安全扫描。">上传原稿<span class="flow-desc">生成不可变版本，逐段判定能否安全改写</span></li>
-        <li data-hover-tip="可选步骤：仅用三区百分比决定优先处理顺序，不修改原文内容。">导入报告（可选）<span class="flow-desc">读出三区数值，决定先改哪一段</span></li>
-        <li data-hover-tip="行内对比 + 守卫提示；可逐句混拼或直接拒绝。">逐段审核<span class="flow-desc">看差异、核对数字与引用，采纳或拒绝</span></li>
-        <li data-hover-tip="输出含 AI 辅助元数据（及按规显式标识）与逐段写入日志的 DOCX。">导出快照<span class="flow-desc">生成固定版本与哈希，逐段说明写入或保护</span></li>
+        <li data-hover-tip="原稿存为不可变版本并完成结构安全扫描。">上传原稿<span class="flow-desc">解析段落，锁定复杂格式</span></li>
+        <li data-hover-tip="可选步骤：只读三区百分比决定优先级。">导入报告<span class="flow-desc">按三区排优先级（可选）</span></li>
+        <li data-hover-tip="行内对比删改与保真提示，可逐句混拼。">逐段审核<span class="flow-desc">对比差异，采纳或逐句合成</span></li>
+        <li data-hover-tip="输出保留原格式的 Word 文档与 SHA-256 校验。">导出快照<span class="flow-desc">原位写回 Word，附哈希校验</span></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section class="band" id="faq" data-section="06" data-label="常见问题">
+<section class="band soft" id="apply" data-section="05">
   <div class="wrap-narrow">
-    <div class="sec-head">
-      <h2 class="sec">隐私承诺与常见问题</h2>
-      <span class="sec-idx">06 / 07 · TRUST & FAQ</span>
-    </div>
-    <p class="sub">关于数据安全、Word 格式保护与学术边界的常见疑问。</p>
-    <div class="two" data-reveal>
-      <div class="card">
-        <h3 class="subhead">学术隐私与边界承诺</h3>
-        <ul class="list-check">
-          <li>绝不将上传文稿用于任何公共模型训练或案例展示</li>
-          <li>生成改写时仅向模型发送当前选中段落，不发送全文与检测报告</li>
-          <li>文稿与导出快照默认 7 天自动清理，支持随时手动彻底销毁</li>
-          <li>不编造数据、文献与研究过程，不承诺任何平台检测百分比</li>
-        </ul>
-        <div class="notice-inline notice-gap">AI 生成内容标识：导出文件在文档属性与导出记录中按规范留存 AI 辅助标识；完整支持规格与限制详见 <a href="notes.html">使用说明与限制</a>。</div>
+    <div class="apply-card" data-reveal>
+      <div class="apply-copy">
+        <h2 class="sec">申请开通</h2>
+        <p>发邮件至 <a href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">1502697204@qq.com</a>，简述稿件类型与需求即可开通。</p>
+        <div class="apply-pledge">不用于模型训练 · 仅单段发送 · 默认 7 天自动清理</div>
       </div>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>改写会改动论文里的数字、引用或专业术语吗？</summary>
-          <p>改写提示词和保真校验共同约束这一点：系统会自动比对原文与候选中的阿拉伯数字、度量单位、分句引用锚点（如 `[1]`）、否定词、限定词和引号内容，一旦出现增删或串位会立即标出提醒你核对。</p>
-        </details>
-        <details class="faq-item">
-          <summary>Word 里的加粗、上标、公式和复杂排版会乱吗？</summary>
-          <p>不会静默破坏。文语会计算有效格式并做三层判定：含公式、超链接、域、修订或内容控件的段落整段锁定原样不动；含加粗术语或上标引用的混排段走 run 级映射；其余普通段才整段写回，导出后会逐段列出写入或保护状态。</p>
-        </details>
-        <details class="faq-item">
-          <summary>未发表的论文上传后安全吗？会被别人看到吗？</summary>
-          <p>所有文档严格按个人账号隔离访问，不会对外公开，也不会收录到模型训练集；默认 7 天过期自动清理，你也可以在审校下载后立刻手动删除。</p>
-        </details>
-        <details class="faq-item">
-          <summary>文语能保证降到某个百分比或通过知网等检测吗？</summary>
-          <p>不能，也不做此类承诺。第三方平台的检测算法与口径随时在变化，文语只负责帮你把表达写得更自然、守住学术原意与 Word 格式，最终是否采纳与提交决定权始终在你手中。</p>
-        </details>
+      <div class="apply-actions">
+        <a class="btn primary btn-measure" href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7" data-size="120×42" data-cursor="发送">发邮件申请</a>
+        <button class="btn btn-measure" id="copy-email-btn" type="button" data-size="108×42" data-cursor="复制">复制邮箱</button>
+        <span class="copy-status" id="copy-status" aria-live="polite"></span>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="band soft" id="apply" data-section="07" data-label="申请开通">
-  <div class="wrap-narrow two" data-reveal>
-    <div>
-      <h2 class="sec">申请开通使用</h2>
-      <p class="sub">当前采用人工审核邀请开通（暂未开放自助注册与在线付费）。填写下方信息即可生成规范邮件，或直接发送至 <a href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">1502697204@qq.com</a>。</p>
-      <form class="signup" id="signup-form" novalidate>
-        <label>称呼<input name="name" maxlength="40" placeholder="怎么称呼你" required></label>
-        <label>联系方式<input name="contact" maxlength="120" placeholder="邮箱或微信（用于发送开通通知）" required></label>
-        <label>使用场景
-          <select name="scene">
-            <option value="学位论文 / 毕业论文">学位论文 / 毕业论文</option>
-            <option value="期刊投稿 / 返修">期刊投稿 / 返修</option>
-            <option value="开题报告 / 课题申报">开题报告 / 课题申报</option>
-            <option value="其他中文学术写作">其他中文学术写作</option>
-          </select>
-        </label>
-        <label>稿件情况与需求<textarea name="note" rows="3" maxlength="400" placeholder="例如：约 2 万字 .docx，希望优化中部段落表达并保留加粗术语与引用"></textarea></label>
-        <div class="form-actions">
-          <button class="btn primary btn-measure" type="submit" data-size="148×42" data-cursor="发送">打开邮件发送申请</button>
-          <button class="btn btn-measure" id="copy-apply-btn" type="button" data-size="124×42" data-cursor="复制">复制申请模板</button>
-        </div>
-        <p class="notice-inline" id="signup-note">点击「打开邮件发送申请」将呼出本机邮件客户端（同时在浏览器保留一份草稿）；若本机未配邮件客户端，可点「复制申请模板」直接发送至 1502697204@qq.com。</p>
-      </form>
-    </div>
-    <div>
-      <h2 class="sec">支持规格与服务信息</h2>
-      <table class="spec">
-        <tr><th>项目</th><th>说明</th></tr>
-        <tr><td>开通方式</td><td>联系客服邮箱申请邀请账号；开通后登录工作台使用</td></tr>
-        <tr><td>文稿格式</td><td>.docx（文字型，≤ 100,000 字 · ≤ 2000 段 · ≤ 8MB）</td></tr>
-        <tr><td>报告格式</td><td>文本层 PDF、UTF-8 TXT（不支持扫描图片与加密 PDF）</td></tr>
-        <tr><td>单段长度</td><td>20–3000 字；超长段落建议先按自然段拆分</td></tr>
-        <tr><td>运营主体</td><td>个人开发者（站点 wenyutext.site · 备案办理中）</td></tr>
-        <tr><td>客服与反馈</td><td>1502697204@qq.com（支持咨询、投诉与数据清除协助）</td></tr>
-      </table>
-      <p class="sub notice-gap">更多条款与限制请阅读 <a href="notes.html">使用说明与限制</a>、<a href="privacy.html">隐私与数据处理</a> 与 <a href="terms.html">服务协议</a>。</p>
     </div>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="wrap-narrow">
+  <div class="wrap-narrow foot-row">
     <div class="foot-links">
-      <a href="notes.html">使用说明与限制</a><a href="privacy.html">隐私与数据处理</a><a href="terms.html">服务协议</a><a href="#faq">常见问题</a><a href="#apply">申请开通</a>
+      <a href="notes.html">使用说明</a><a href="privacy.html">隐私</a><a href="terms.html">协议</a>
       <button class="replay-btn" id="replay-intro" type="button" data-cursor="重播">重播开场</button>
     </div>
-    <p>文语 · 中文学术文稿逐段改写与审核 · wenyutext.site</p>
-    <p>检测结论由第三方平台决定，文语不承诺任何检测数值；请在遵守所在院校与期刊学术规范的前提下使用。</p>
+    <span>文语 · wenyutext.site · 不承诺第三方检测数值，请遵守学术规范。</span>
   </div>
 </footer>
 
@@ -391,6 +248,6 @@
 </div>
 <div class="hover-tip" id="hover-tip" role="tooltip" aria-hidden="true"></div>
 
-<script src="assets/index.js?v=9b0716dd" defer></script>
+<script src="assets/index.js?v=28c63ed0" defer></script>
 </body>
 </html>
