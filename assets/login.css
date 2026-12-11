@@ -1,0 +1,350 @@
+:root{
+    --purple:#7C3AED;
+    --purple-hover:#6D28D9;
+    --purple-deep:#5B21B6;
+    --purple-soft:#F3E8FF;
+    --purple-faq:#FAF5FF;
+    --purple-border:#DDD6FE;
+    --badge-yellow:#FACC15;
+    --badge-yellow-border:#EAB308;
+    --badge-yellow-ink:#1E1B4B;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(180deg,#FBF8FF 0%,#F4ECFF 48%,#E2CCFF 100%);
+    color:#111827;
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:40;
+    height:68px;
+    background:rgba(255,255,255,.42);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(221,214,254,.65);
+  }
+  .topbar-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand-link{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:#111827;
+    font-weight:800;
+    font-size:20px;
+  }
+  .brand-link em{font-style:normal;color:var(--purple)}
+  .brand-square{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);
+    color:#FFFFFF;
+    font-family:var(--serif);
+    font-size:18px;
+    font-weight:700;
+    display:grid;
+    place-items:center;
+  }
+  .top-links{display:flex;align-items:center;gap:14px}
+  .top-links a{
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    color:#4B5563;
+    text-decoration:none;
+    transition:all .15s var(--ease);
+  }
+  .top-links a:hover{color:var(--purple);background:rgba(255,255,255,.75)}
+
+  .login-main{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:36px 20px 56px;
+  }
+  .login-shell{
+    width:min(940px,100%);
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    border-radius:22px;
+    background:rgba(255,255,255,.96);
+    border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 24px 60px rgba(91,33,182,.16);
+    overflow:hidden;
+  }
+
+  /* 左侧紫色品牌与 Nano Banana 3 徽标展示区 */
+  .showcase-col{
+    padding:34px 30px;
+    background:linear-gradient(155deg,#4C1D95 0%,#6D28D9 52%,#7C3AED 100%);
+    color:#FFFFFF;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .yellow-tag{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 12px;
+    border-radius:999px;
+    background:var(--badge-yellow);
+    border:1px solid var(--badge-yellow-border);
+    color:var(--badge-yellow-ink);
+    font-size:12px;
+    font-weight:700;
+    transform:rotate(-1.5deg);
+    margin-bottom:14px;
+  }
+  .showcase-h1{
+    margin:0 0 8px;
+    font-size:28px;
+    font-weight:800;
+    line-height:1.25;
+  }
+  .showcase-sub{
+    margin:0;
+    font-size:14px;
+    line-height:1.65;
+    color:rgba(243,232,255,.92);
+  }
+
+  .nb-feature-list{display:grid;gap:12px;margin-top:22px}
+  .nb-feature-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 12px;
+    border-radius:14px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(8px);
+  }
+  .nb-feature-card img{
+    width:44px;
+    height:44px;
+    border-radius:11px;
+    background:#FFFFFF;
+    object-fit:cover;
+    flex:none;
+    box-shadow:0 4px 12px rgba(15,23,42,.18);
+  }
+  .nb-feature-card strong{display:block;font-size:14px;font-weight:700;color:#FFFFFF}
+  .nb-feature-card span{display:block;font-size:12px;color:rgba(233,213,255,.9);margin-top:2px;line-height:1.45}
+
+  .showcase-foot{
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.18);
+    font-family:var(--mono);
+    font-size:12px;
+    color:rgba(233,213,255,.88);
+  }
+
+  /* 右侧白色登录表单区 */
+  .form-col{
+    padding:34px 32px;
+    background:#FFFFFF;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .form-head{margin-bottom:20px}
+  .form-head h2{margin:0 0 4px;font-size:22px;font-weight:800;color:#111827}
+  .form-head p{margin:0;font-size:13px;color:#6B7280}
+
+  .tabs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:4px;
+    padding:4px;
+    border-radius:12px;
+    background:#F3F4F6;
+    margin-bottom:18px;
+  }
+  .tab-btn{
+    height:36px;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#4B5563;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .15s var(--ease);
+  }
+  .tab-btn[aria-selected="true"]{
+    background:#FFFFFF;
+    color:var(--purple);
+    box-shadow:0 1px 4px rgba(0,0,0,.08);
+  }
+
+  .panel[hidden]{display:none}
+  .field{margin-bottom:14px}
+  .label{display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:6px}
+  .input{
+    width:100%;
+    height:42px;
+    padding:0 12px;
+    border-radius:10px;
+    border:1px solid #D1D5DB;
+    background:#FFFFFF;
+    font-family:inherit;
+    font-size:14px;
+    color:#111827;
+    outline:none;
+  }
+  .input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
+
+  .pw-wrap{position:relative}
+  .pw-wrap .input{padding-right:58px}
+  .pw-eye{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    height:28px;
+    padding:0 10px;
+    border:0;
+    border-radius:6px;
+    background:var(--purple-soft);
+    color:var(--purple-deep);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .code-row{display:flex;gap:8px}
+  .code-row .input{flex:1}
+  .code-btn{
+    flex:none;
+    height:42px;
+    padding:0 14px;
+    border-radius:10px;
+    border:1px solid var(--purple-border);
+    background:var(--purple-faq);
+    color:var(--purple);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .code-btn:disabled{opacity:.6;cursor:not-allowed}
+
+  .agree-row{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    margin:12px 0 16px;
+    font-size:12.5px;
+    color:#4B5563;
+    line-height:1.5;
+  }
+  .agree-row input{margin-top:3px;accent-color:var(--purple)}
+  .agree-row a{color:var(--purple);text-decoration:none;font-weight:600}
+  .agree-row a:hover{text-decoration:underline}
+
+  .submit-btn{
+    width:100%;
+    height:44px;
+    border:0;
+    border-radius:12px;
+    background:var(--purple);
+    color:#FFFFFF;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 10px 22px -6px rgba(124,58,237,.45);
+    transition:background .16s var(--ease);
+  }
+  .submit-btn:hover{background:var(--purple-hover)}
+
+  .apply-box{
+    padding:16px;
+    border-radius:12px;
+    background:var(--purple-faq);
+    border:1px solid var(--purple-border);
+    font-size:13.5px;
+    line-height:1.7;
+    color:#374151;
+    margin-bottom:14px;
+  }
+  .apply-actions{display:flex;gap:10px}
+  .apply-actions a{
+    flex:1;
+    height:42px;
+    line-height:42px;
+    text-align:center;
+    border-radius:10px;
+    background:var(--purple);
+    color:#FFFFFF;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+  }
+
+  .feedback{
+    margin-top:14px;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:12.5px;
+    line-height:1.6;
+  }
+  .feedback[hidden]{display:none}
+  .feedback.is-warn{background:#FEF3C7;border:1px solid #FDE68A;color:#92400E}
+  .feedback.is-ok{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+
+  .demo-row{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px solid #F3F4F6;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .demo-btn{
+    height:34px;
+    padding:0 14px;
+    border-radius:999px;
+    border:1px solid var(--purple-border);
+    background:var(--purple-faq);
+    color:var(--purple);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .demo-btn:hover{background:var(--purple-soft)}
+  .back-link{font-size:13px;font-weight:600;color:#4B5563;text-decoration:none}
+  .back-link:hover{color:var(--purple);text-decoration:underline}
+
+  @media(max-width:860px){
+    .login-shell{grid-template-columns:1fr}
+    .showcase-col{padding:26px 22px}
+    .form-col{padding:26px 22px}
+  }

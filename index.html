@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://wenyutext.site/">
 <meta property="og:image" content="https://wenyutext.site/assets/workspace.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/index.css?v=1e0875a4">
+<link rel="stylesheet" href="assets/index.css?v=4fef9c54">
 </head>
 <body>
 
@@ -37,10 +37,11 @@
       <a class="nav-item-link" href="notes.html">使用说明</a>
       <a class="nav-item-link" href="#faq">常见问题</a>
       <a class="nav-item-link" href="#apply">联系我们</a>
-      <a class="nav-pill-cta" href="#apply">
-        <span>申请开通</span>
+      <a class="nav-item-link" href="login.html">登录页</a>
+      <button class="nav-pill-cta" id="open-login-btn" type="button">
+        <span id="login-pill-text">登录</span>
         <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
-      </a>
+      </button>
     </nav>
 
     <div class="mega-menu" id="mega-menu" hidden>
@@ -102,6 +103,13 @@
     </div>
 
     <p class="hero-trust">词级行内对比 · 逐句自由合成 · 默认 7 天自动清理</p>
+
+    <div class="nb-tag-row" aria-label="核心特性视觉标签">
+      <a class="nb-tag-pill" href="#compat"><img class="nb-tag-thumb" src="assets/badge_lock.png" alt="Word 格式锁徽标"><span>26 类 Word 格式锁</span></a>
+      <a class="nb-tag-pill" href="#compare"><img class="nb-tag-thumb" src="assets/badge_shield.png" alt="保真守卫徽标"><span>6 重保真守卫</span></a>
+      <a class="nb-tag-pill" href="#compare"><img class="nb-tag-thumb" src="assets/badge_diff.png" alt="词级对比徽标"><span>词级对比 · 逐句合成</span></a>
+      <a class="nb-tag-pill" href="#faq"><img class="nb-tag-thumb" src="assets/badge_privacy.png" alt="定时清理徽标"><span>7 天自动清理</span></a>
+    </div>
 
     <div class="hero-card" aria-label="文语交互演示卡片">
       <div class="hero-tab-bar" id="hero-tab-bar" data-active="doc" role="tablist">
@@ -166,14 +174,14 @@
     <p class="compat-sub">不同检测平台的算法与阈值存在差异，请结合原稿格式与学术规范人工复核</p>
 
     <div class="compat-grid">
-      <div class="compat-card"><span class="compat-tag">DOCX</span><span>Word 原位写回</span></div>
+      <div class="compat-card"><img class="compat-thumb" src="assets/badge_lock.png" alt="格式锁"><span class="compat-tag">DOCX</span><span>Word 原位写回</span></div>
       <div class="compat-card"><span class="compat-tag">PDF</span><span>文本层三区报告</span></div>
       <div class="compat-card dark"><span class="compat-tag">TXT</span><span>纯文本检测导入</span></div>
-      <div class="compat-card"><span class="compat-tag">RUN</span><span>加粗 / 斜体 / 上标锁定</span></div>
+      <div class="compat-card"><img class="compat-thumb" src="assets/badge_diff.png" alt="对比标记"><span class="compat-tag">RUN</span><span>加粗 / 斜体 / 上标锁定</span></div>
       <div class="compat-card"><span class="compat-tag">26 类</span><span>公式脚注结构保护</span></div>
-      <div class="compat-card"><span class="compat-tag">6 重</span><span>数字单位保真校验</span></div>
+      <div class="compat-card"><img class="compat-thumb" src="assets/badge_shield.png" alt="保真盾"><span class="compat-tag">6 重</span><span>数字单位保真校验</span></div>
       <div class="compat-card"><span class="compat-tag">[1]</span><span>引用锚点原位防偏移</span></div>
-      <div class="compat-card"><span class="compat-tag">HASH</span><span>SHA-256 快照导出</span></div>
+      <div class="compat-card"><img class="compat-thumb" src="assets/badge_privacy.png" alt="隐私清理"><span class="compat-tag">HASH</span><span>SHA-256 快照导出</span></div>
     </div>
   </div>
 </section>
@@ -442,7 +450,7 @@
           <div class="footer-links-grid">
             <a href="#hero">工作台首页</a>
             <a href="#compare">效果对比</a>
-            <a href="#compat">支持格式</a>
+            <a href="login.html">账号登录</a>
             <a href="#faq">常见问题</a>
             <a href="notes.html">使用说明</a>
             <a href="privacy.html">隐私政策</a>
@@ -486,6 +494,83 @@
   </div>
 </dialog>
 
-<script src="assets/index.js?v=bc83c09d" defer></script>
+<dialog class="login-modal" id="login-modal" aria-label="登录文语工作台">
+  <div class="lm-head">
+    <div class="lm-brand">
+      <img class="lm-badge-img" src="assets/badge_shield.png" alt="文语保真盾">
+      <div>
+        <h3 class="lm-title">登录文语工作台</h3>
+        <p class="lm-sub">紫色主题版 · 原位保留 Word 格式审校</p>
+      </div>
+    </div>
+    <button class="lb-close" id="lm-close" type="button">关闭 [Esc]</button>
+  </div>
+
+  <div class="lm-body">
+    <div class="lm-tabs" role="tablist" aria-label="登录方式">
+      <button class="lm-tab" type="button" role="tab" aria-selected="true" data-l-tab="password">账号密码登录</button>
+      <button class="lm-tab" type="button" role="tab" aria-selected="false" data-l-tab="code">验证码登录</button>
+      <button class="lm-tab" type="button" role="tab" aria-selected="false" data-l-tab="apply">申请开通</button>
+    </div>
+
+    <form class="lm-panel" id="lm-panel-password" novalidate>
+      <div class="lm-field">
+        <label class="lm-label" for="lm-pw-email">绑定邮箱</label>
+        <input class="lm-input" id="lm-pw-email" type="email" placeholder="请输入开通时填写的邮箱" autocomplete="email">
+      </div>
+      <div class="lm-field">
+        <label class="lm-label" for="lm-pw-pass">登录密码</label>
+        <div class="lm-pw-wrap">
+          <input class="lm-input" id="lm-pw-pass" type="password" placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
+          <button class="lm-pw-eye" id="lm-pw-eye" type="button">显示</button>
+        </div>
+      </div>
+      <label class="lm-agree">
+        <input id="lm-pw-agree" type="checkbox" checked>
+        <span>已阅读并同意 <a href="terms.html" target="_blank">服务协议</a> 与 <a href="privacy.html" target="_blank">隐私说明</a>（7 天自动清理，不训模型）</span>
+      </label>
+      <button class="lm-submit" type="submit">立即登录 →</button>
+    </form>
+
+    <form class="lm-panel" id="lm-panel-code" hidden novalidate>
+      <div class="lm-field">
+        <label class="lm-label" for="lm-code-email">接收邮箱</label>
+        <input class="lm-input" id="lm-code-email" type="email" placeholder="请输入邮箱地址" autocomplete="email">
+      </div>
+      <div class="lm-field">
+        <label class="lm-label" for="lm-code-val">6 位验证码</label>
+        <div class="lm-code-row">
+          <input class="lm-input" id="lm-code-val" type="text" maxlength="6" placeholder="输入 6 位验证码">
+          <button class="lm-code-btn" id="lm-send-code" type="button">获取验证码</button>
+        </div>
+      </div>
+      <label class="lm-agree">
+        <input id="lm-code-agree" type="checkbox" checked>
+        <span>已阅读并同意 <a href="terms.html" target="_blank">服务协议</a> 与 <a href="privacy.html" target="_blank">隐私说明</a></span>
+      </label>
+      <button class="lm-submit" type="submit">验证并登录 →</button>
+    </form>
+
+    <div class="lm-panel" id="lm-panel-apply" hidden>
+      <div class="lm-apply-card">
+        <img src="assets/badge_privacy.png" alt="7 天自动清理与人工开通">
+        <p>文语按学科文稿开通正式账号：请发送邮件至 <strong>1502697204@qq.com</strong>，简要说明论文方向、预期字数及是否已有检测报告即可开通。</p>
+      </div>
+      <div class="lm-apply-btns">
+        <a href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">发邮件申请开通</a>
+        <button class="lm-code-btn" id="lm-copy-email" type="button">复制邮箱</button>
+      </div>
+    </div>
+
+    <div class="lm-feedback" id="login-feedback" role="status" hidden></div>
+  </div>
+
+  <div class="lm-foot">
+    <button class="lm-demo-btn" id="lm-demo-btn" type="button">演示账号一键体验</button>
+    <a class="lm-ext-link" href="login.html">打开独立登录页 ↗</a>
+  </div>
+</dialog>
+
+<script src="assets/index.js?v=b3c5c111" defer></script>
 </body>
 </html>

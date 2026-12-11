@@ -422,4 +422,165 @@
       }
     });
   }
+
+  /* ---------- 9. 登录弹窗与演示账号态 ---------- */
+  var loginModal = document.getElementById('login-modal');
+  var openLoginBtn = document.getElementById('open-login-btn');
+  var loginPillText = document.getElementById('login-pill-text');
+  var lmClose = document.getElementById('lm-close');
+  var lmTabs = document.querySelectorAll('[data-l-tab]');
+  var lmPanels = {
+    password: document.getElementById('lm-panel-password'),
+    code: document.getElementById('lm-panel-code'),
+    apply: document.getElementById('lm-panel-apply')
+  };
+  var lmFeedback = document.getElementById('login-feedback');
+  var lmPwPass = document.getElementById('lm-pw-pass');
+  var lmPwEye = document.getElementById('lm-pw-eye');
+  var lmSendCode = document.getElementById('lm-send-code');
+  var lmDemoBtn = document.getElementById('lm-demo-btn');
+  var lmCopyEmail = document.getElementById('lm-copy-email');
+  var codeTimer = 0;
+
+  function syncDemoUserUi() {
+    if (!openLoginBtn || !loginPillText) return;
+    var user = '';
+    try { user = sessionStorage.getItem('wenyu_demo_user') || ''; } catch (e) { user = ''; }
+    if (user) {
+      openLoginBtn.classList.add('is-logged');
+      loginPillText.textContent = user + ' · 退出';
+    } else {
+      openLoginBtn.classList.remove('is-logged');
+      loginPillText.textContent = '登录';
+    }
+  }
+  syncDemoUserUi();
+
+  function showLoginFeedback(msg, ok) {
+    if (!lmFeedback) return;
+    lmFeedback.textContent = msg;
+    lmFeedback.className = 'lm-feedback ' + (ok ? 'is-ok' : 'is-warn');
+    lmFeedback.hidden = false;
+  }
+
+  function setLoginTab(key) {
+    lmTabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-l-tab') === key ? 'true' : 'false');
+    });
+    Object.keys(lmPanels).forEach(function (k) {
+      if (lmPanels[k]) lmPanels[k].hidden = k !== key;
+    });
+    if (lmFeedback) lmFeedback.hidden = true;
+  }
+
+  lmTabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      setLoginTab(t.getAttribute('data-l-tab') || 'password');
+    });
+  });
+
+  if (openLoginBtn) {
+    openLoginBtn.addEventListener('click', function () {
+      var user = '';
+      try { user = sessionStorage.getItem('wenyu_demo_user') || ''; } catch (e) { user = ''; }
+      if (user) {
+        try { sessionStorage.removeItem('wenyu_demo_user'); } catch (e) {}
+        syncDemoUserUi();
+        return;
+      }
+      if (loginModal && loginModal.showModal) {
+        if (lmFeedback) lmFeedback.hidden = true;
+        loginModal.showModal();
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+  }
+  if (lmClose && loginModal) lmClose.addEventListener('click', function () { loginModal.close(); });
+  if (loginModal) loginModal.addEventListener('click', function (e) { if (e.target === loginModal) loginModal.close(); });
+
+  if (lmPwEye && lmPwPass) {
+    lmPwEye.addEventListener('click', function () {
+      var isPw = lmPwPass.type === 'password';
+      lmPwPass.type = isPw ? 'text' : 'password';
+      lmPwEye.textContent = isPw ? '隐藏' : '显示';
+    });
+  }
+
+  if (lmSendCode) {
+    lmSendCode.addEventListener('click', function () {
+      var emailEl = document.getElementById('lm-code-email');
+      var email = emailEl ? emailEl.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showLoginFeedback('请先输入有效的接收邮箱地址。', false);
+        return;
+      }
+      if (codeTimer) clearInterval(codeTimer);
+      var sec = 60;
+      lmSendCode.disabled = true;
+      lmSendCode.textContent = sec + 's 后重发';
+      showLoginFeedback('演示验证码：682419（仅用于静态页面表单流程预览，不发送真实邮件）。', true);
+      codeTimer = setInterval(function () {
+        sec -= 1;
+        if (sec <= 0) {
+          clearInterval(codeTimer);
+          codeTimer = 0;
+          lmSendCode.disabled = false;
+          lmSendCode.textContent = '获取验证码';
+        } else {
+          lmSendCode.textContent = sec + 's 后重发';
+        }
+      }, 1000);
+    });
+  }
+
+  if (lmPanels.password) {
+    lmPanels.password.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = (document.getElementById('lm-pw-email').value || '').trim();
+      var pw = document.getElementById('lm-pw-pass').value || '';
+      var agree = document.getElementById('lm-pw-agree').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showLoginFeedback('请输入正确的邮箱格式。', false); return; }
+      if (pw.length < 6) { showLoginFeedback('密码长度需不少于 6 位。', false); return; }
+      if (!agree) { showLoginFeedback('请先勾选同意服务协议与隐私说明。', false); return; }
+      showLoginFeedback('官网为纯静态展示站，未接云端账号库；正式账号请发送邮件至 1502697204@qq.com 开通，或点击左下角「演示账号一键体验」。', false);
+    });
+  }
+
+  if (lmPanels.code) {
+    lmPanels.code.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = (document.getElementById('lm-code-email').value || '').trim();
+      var code = (document.getElementById('lm-code-val').value || '').trim();
+      var agree = document.getElementById('lm-code-agree').checked;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showLoginFeedback('请输入正确的邮箱格式。', false); return; }
+      if (!/^\d{6}$/.test(code)) { showLoginFeedback('请输入 6 位数字验证码（可先点击获取验证码预览）。', false); return; }
+      if (!agree) { showLoginFeedback('请先勾选同意服务协议与隐私说明。', false); return; }
+      showLoginFeedback('官网为纯静态展示站，未接云端账号库；如需进入登录态体验请点击「演示账号一键体验」，正式开通请联系 1502697204@qq.com。', false);
+    });
+  }
+
+  if (lmDemoBtn) {
+    lmDemoBtn.addEventListener('click', function () {
+      try { sessionStorage.setItem('wenyu_demo_user', '演示账号'); } catch (e) {}
+      syncDemoUserUi();
+      showLoginFeedback('已切换到「演示账号」预览状态。', true);
+      setTimeout(function () { if (loginModal && loginModal.open) loginModal.close(); }, 450);
+    });
+  }
+
+  if (lmCopyEmail) {
+    lmCopyEmail.addEventListener('click', function () {
+      var email = '1502697204@qq.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          showLoginFeedback('已复制邮箱：1502697204@qq.com', true);
+        }).catch(function () {
+          showLoginFeedback('联系邮箱：1502697204@qq.com', true);
+        });
+      } else {
+        showLoginFeedback('联系邮箱：1502697204@qq.com', true);
+      }
+    });
+  }
 })();

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 文语中文学术文稿审校工作台</title>
+<meta name="description" content="登录文语中文学术文稿逐段改写与格式无损审校工作台，查看格式锁定、保真校验与账号开通方式。">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="canonical" href="https://wenyutext.site/login.html">
+<link rel="stylesheet" href="assets/login.css?v=35a0b7d5">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html">
+      <span class="brand-square">文</span>
+      <span>文<em>语</em></span>
+    </a>
+    <nav class="top-links" aria-label="快捷导航">
+      <a href="index.html">返回首页</a>
+      <a href="notes.html">使用说明</a>
+      <a href="privacy.html">隐私说明</a>
+    </nav>
+  </div>
+</header>
+
+<main class="login-main">
+  <section class="login-shell" aria-label="文语登录卡片">
+    <div class="showcase-col">
+      <div>
+        <span class="yellow-tag">紫色工作台 · 逐段可核对</span>
+        <h1 class="showcase-h1">登录文语工作台</h1>
+        <p class="showcase-sub">原位保留 Word 格式的中文学术逐段改写与审校工具</p>
+
+        <div class="nb-feature-list">
+          <div class="nb-feature-card">
+            <img src="assets/badge_lock.png" alt="26 类 Word 格式锁">
+            <div>
+              <strong>26 类 Word 结构锁定</strong>
+              <span>公式、脚注、修订与上标引用原位锚定不跑版</span>
+            </div>
+          </div>
+          <div class="nb-feature-card">
+            <img src="assets/badge_shield.png" alt="6 重保真校验">
+            <div>
+              <strong>六重保真规则守卫</strong>
+              <span>数字、单位、引用编号与否定辖域自动核验</span>
+            </div>
+          </div>
+          <div class="nb-feature-card">
+            <img src="assets/badge_diff.png" alt="词级对比与逐句合成">
+            <div>
+              <strong>词级对比 · 逐句自由合成</strong>
+              <span>红删绿增清晰可辨，支持单句混拼零额外消耗</span>
+            </div>
+          </div>
+          <div class="nb-feature-card">
+            <img src="assets/badge_privacy.png" alt="7 天自动清理">
+            <div>
+              <strong>默认 7 天自动清理</strong>
+              <span>绝不用于模型训练，支持导出 SHA-256 校验快照</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-foot">wenyutext.site · 不承诺第三方检测百分比 · 遵守学术规范</div>
+    </div>
+
+    <div class="form-col">
+      <div class="form-head">
+        <h2 id="page-login-heading">账号登录</h2>
+        <p id="page-login-sub">请选择登录方式，或先以演示账号体验工作台</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="登录方式">
+        <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="password">账号密码</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="code">验证码</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="apply">申请开通</button>
+      </div>
+
+      <form class="panel" id="panel-password" novalidate>
+        <div class="field">
+          <label class="label" for="pw-email">邮箱地址</label>
+          <input class="input" id="pw-email" type="email" placeholder="请输入开通时登记的邮箱" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="label" for="pw-pass">登录密码</label>
+          <div class="pw-wrap">
+            <input class="input" id="pw-pass" type="password" placeholder="请输入密码（不少于 6 位）" autocomplete="current-password">
+            <button class="pw-eye" id="pw-eye" type="button">显示</button>
+          </div>
+        </div>
+        <label class="agree-row">
+          <input id="pw-agree" type="checkbox" checked>
+          <span>我已阅读并同意 <a href="terms.html">服务协议</a> 与 <a href="privacy.html">隐私说明</a></span>
+        </label>
+        <button class="submit-btn" type="submit">立即登录 →</button>
+      </form>
+
+      <form class="panel" id="panel-code" hidden novalidate>
+        <div class="field">
+          <label class="label" for="code-email">接收邮箱</label>
+          <input class="input" id="code-email" type="email" placeholder="请输入邮箱地址" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="label" for="code-val">6 位验证码</label>
+          <div class="code-row">
+            <input class="input" id="code-val" type="text" maxlength="6" placeholder="输入 6 位验证码">
+            <button class="code-btn" id="send-code-btn" type="button">获取验证码</button>
+          </div>
+        </div>
+        <label class="agree-row">
+          <input id="code-agree" type="checkbox" checked>
+          <span>我已阅读并同意 <a href="terms.html">服务协议</a> 与 <a href="privacy.html">隐私说明</a></span>
+        </label>
+        <button class="submit-btn" type="submit">验证并登录 →</button>
+      </form>
+
+      <div class="panel" id="panel-apply" hidden>
+        <div class="apply-box">
+          发送邮件至 <strong>1502697204@qq.com</strong>，简述稿件学科方向、预计字数与常用排版格式（Word / 文本层报告），即可开通文语账号与使用权限。
+        </div>
+        <div class="apply-actions">
+          <a href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">发邮件申请开通</a>
+          <button class="code-btn" id="copy-email-btn" type="button">复制邮箱</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="login-feedback" role="status" hidden></div>
+
+      <div class="demo-row">
+        <button class="demo-btn" id="demo-login-btn" type="button">演示账号一键体验</button>
+        <a class="back-link" href="index.html">返回首页查看已登录态 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/login.js?v=ecbb09fd" defer></script>
+</body>
+</html>
