@@ -361,6 +361,10 @@
     });
   });
 
+  document.querySelectorAll('details.faq-item').forEach(function (det) {
+    det.addEventListener('toggle', function () { playSwitch(); });
+  });
+
   var cursorEl = document.getElementById('proof-cursor');
   var cursorTag = document.getElementById('cursor-tag');
   var tipEl = document.getElementById('hover-tip');
@@ -412,7 +416,7 @@
     }, { passive: true });
 
     document.addEventListener('mouseover', function (e) {
-      var interactive = e.target && e.target.closest ? e.target.closest('button, a, .zoomable, .tok-lock, .tok-sup') : null;
+      var interactive = e.target && e.target.closest ? e.target.closest('button, a, summary, .zoomable, .tok-lock, .tok-sup') : null;
       if (interactive) playHover();
     });
 
@@ -445,17 +449,53 @@
   if (lbClose && lb) lbClose.addEventListener('click', function () { playSwitch(); lb.close(); });
   if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
 
-  /* ---------- 8. 本地报名意向表单（只存浏览器 localStorage） ---------- */
+  /* ---------- 8. 正式版申请开通（mailto + 复制模板 + 本地草稿备份） ---------- */
   var f = document.getElementById('signup-form');
   var note = document.getElementById('signup-note');
+  var copyBtn = document.getElementById('copy-apply-btn');
+
+  function collectForm() {
+    var data = {};
+    if (!f) return data;
+    new FormData(f).forEach(function (v, k) { data[k] = String(v || '').trim(); });
+    return data;
+  }
+
+  function buildBody(data) {
+    return [
+      '称呼：' + (data.name || '（未填）'),
+      '联系方式：' + (data.contact || '（未填）'),
+      '使用场景：' + (data.scene || '中文学术写作'),
+      '稿件情况与需求：' + (data.note || '（待补充）')
+    ].join('\n');
+  }
+
+  if (copyBtn && note) {
+    copyBtn.addEventListener('click', function () {
+      var data = collectForm();
+      var txt = '主题：申请开通文语账号\n' + buildBody(data);
+      note.classList.remove('notice-ok', 'notice-err');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          note.textContent = '已复制申请模板，请直接粘贴发送至 1502697204@qq.com。';
+          note.classList.add('notice-ok');
+          playConfirm();
+        }).catch(function () {
+          note.textContent = '无法自动写入剪贴板，请直接发邮件至 1502697204@qq.com。';
+        });
+      } else {
+        note.textContent = '当前环境不支持一键复制，请直接发邮件至 1502697204@qq.com。';
+      }
+    });
+  }
+
   if (f && note) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var data = {};
-      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      var data = collectForm();
       note.classList.remove('notice-ok', 'notice-err');
       if (!data.name || !data.contact) {
-        note.textContent = '请填写称呼与联系方式（本页仅存本地草稿）。';
+        note.textContent = '请填写称呼与联系方式（也可直接发邮件至 1502697204@qq.com）。';
         note.classList.add('notice-err');
         return;
       }
@@ -463,13 +503,14 @@
         var all = JSON.parse(localStorage.getItem('wenyu_demo_signups') || '[]');
         all.push(Object.assign(data, { at: new Date().toISOString() }));
         localStorage.setItem('wenyu_demo_signups', JSON.stringify(all));
-        note.innerHTML = '已保存在<strong>本机浏览器</strong>（草稿 ' + all.length + ' 条）。本页不会发送任何数据。';
-        note.classList.add('notice-ok');
-        playConfirm();
-      } catch (err) {
-        note.textContent = '本机存储不可用，未记录。';
-        note.classList.add('notice-err');
-      }
+      } catch (err) {}
+      var mailUrl = 'mailto:1502697204@qq.com?subject=' +
+        encodeURIComponent('申请开通文语账号 - ' + data.name) +
+        '&body=' + encodeURIComponent(buildBody(data));
+      note.innerHTML = '已生成邮件草稿并准备呼出邮箱客户端；若未自动跳转，请发邮件至 <a href="mailto:1502697204@qq.com">1502697204@qq.com</a>。';
+      note.classList.add('notice-ok');
+      playConfirm();
+      window.location.href = mailUrl;
     });
   }
 })();
