@@ -19,13 +19,13 @@
   --faint: #A7AEBE;
   --on-primary: #FFFFFF;
 
-  /* 品牌 */
-  --primary: #3550D9;
-  --primary-hover: #3448B8;
-  --primary-press: #2B3C9C;
-  --primary-soft: #EAEDFB;
-  --primary-border: #C6CDF5;
-  --lavender: #EDEBFF;
+  /* 品牌（紫色主题） */
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-press: #5B21B6;
+  --primary-soft: #F3E8FF;
+  --primary-border: #DDD6FE;
+  --lavender: #F5EEFF;
 
   /* 语义（背景 + 文字成对出现） */
   --mint: #DFF4EB;
