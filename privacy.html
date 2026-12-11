@@ -4,27 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隐私与数据处理 · 文语</title>
-<meta name="description" content="文语的数据处理说明：保存什么、发给谁、保留多久、怎么删除。">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<meta name="description" content="文语的数据处理说明：保存什么、发给谁、保留多久、如何彻底删除。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="canonical" href="https://wenyutext.site/privacy.html">
+<link rel="stylesheet" href="assets/privacy.css?v=d78dfff9">
 </head>
 <body>
-<header class="top"><div class="wide">
-  <a class="brand" href="index.html">文语</a>
-  <nav><a href="index.html#features">功能</a><a href="index.html#shots">界面</a><a href="index.html#flow">流程</a><a href="notes.html">说明</a></nav>
-  <a class="apply" href="index.html#apply">申请使用</a>
-</div></header>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html"><span class="brand-square">文</span><span>文<em>语</em></span></a>
+    <nav class="nav-list" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="tools.html">实用工具</a>
+      <a class="nav-link" href="notes.html">使用说明</a>
+      <a class="nav-link" href="login.html">登录</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="doc-wrap">
+    <h1>隐私与数据处理</h1>
+    <p class="meta">站点：wenyutext.site · 本页说明当前代码实际执行的数据保留、最小化发送与删除机制</p>
+  </div>
+</section>
 
 <main class="doc">
-  <h1>隐私与数据处理</h1>
-  <p class="meta">更新：2026-11-18 · 本文件描述的是当前代码实际行为，不是模板文案</p>
+  <div class="notice">官网宣传站与本地实用工具箱为纯静态运行，不收集个人正文；动态审校工作台实行单段最小化发送，默认 7 天自动清理，绝不将文稿用于模型训练。</div>
 
-  <div class="notice">本页为当前版本的隐私说明。<strong>正式开放前</strong>还需补齐：运营者主体信息、客服与投诉渠道、备案号、数据保留期限的最终确认、以及 AI 生成内容标识的具体方案。在这些补齐之前不会对公众开放上传。</div>
-
-  <h2>1. 我们保存什么</h2>
+  <h2>1. 我们保存什么（动态工作台账户）</h2>
   <table>
-    <tr><th>数据</th><th>内容</th><th>保存多久</th></tr>
-    <tr><td>账户</td><td>邮箱、密码的 scrypt 哈希、角色</td><td>账户存续期间；注销后删除</td></tr>
-    <tr><td>文稿</td><td>你上传的原稿文件与解析出的段落文本</td><td>默认 7 天，可随时删除</td></tr>
+    <tr><th>数据</th><th>内容</th><th>保存期限</th></tr>
+    <tr><td>账户</td><td>邮箱、密码的 scrypt 哈希、角色（或绑定的微信 OpenID）</td><td>账户存续期间；注销后删除</td></tr>
+    <tr><td>文稿</td><td>你上传的原稿文件与解析出的段落文本</td><td>默认 7 天，可随时主动删除</td></tr>
     <tr><td>改写候选</td><td>模型返回的候选文本与保真检查结果</td><td>随文稿一起删除</td></tr>
     <tr><td>审核与导出</td><td>采纳/拒绝记录、导出快照与文件哈希</td><td>随文稿一起删除</td></tr>
     <tr><td>检测报告</td><td>报告解析出的数值（全篇、三区）、匹配状态</td><td>随文稿一起删除</td></tr>
@@ -34,37 +47,31 @@
   <h2>2. 什么会被发送给第三方模型</h2>
   <ul>
     <li>只发送<strong>你主动选择生成的那一段</strong>，不发送全文、不发送检测报告、不发送账户信息。</li>
-    <li>首次生成前必须勾选"第三方模型处理告知"，该同意记录会留痕（时间、稿件版本、政策版本）。</li>
-    <li>模型调用走固定的 HTTPS 端点，禁止重定向；失败时不会退回其它供应商。</li>
+    <li>首次生成前必须勾选「第三方模型处理告知」，同意记录按版本留痕。</li>
+    <li>模型调用走固定 HTTPS 端点并禁止重定向。</li>
   </ul>
 
-  <h2>3. 我们不做什么</h2>
+  <h2>3. 我们绝不做什么</h2>
   <ul>
-    <li>不把你的文稿用于训练，也不把文稿内容写进日志。</li>
-    <li>不把内部特征分包装成第三方检测结果。</li>
-    <li>不在未获授权时把任何真实稿件、报告或截图用于演示、宣传或案例。</li>
+    <li>不把你的文稿用于模型训练，也不把文稿内容写入运行日志。</li>
+    <li>不把内部表达提示包装成第三方检测机构的分数。</li>
+    <li>不在未获授权时把任何真实稿件、报告或截图用于演示或公开案例。</li>
     <li>不向第三方出售或共享你的数据。</li>
   </ul>
 
-  <h2>4. 你可以怎么删</h2>
+  <h2>4. 自主删除与自动清理</h2>
   <ul>
-    <li>在"文稿历史"里删除单篇文稿：段落文本、候选、导出快照会被清空，文件从磁盘移除，并留下删除墓碑用于防止备份复活。</li>
-    <li>删除账户：会话立即失效，内容进入同样的清理流程。</li>
-    <li>到期自动清理：超过保留期限的文稿由后台任务清理，无需你手动操作。</li>
+    <li>在「文稿历史」中删除单篇文稿：段落文本、候选、导出快照立即不可访问，磁盘文件被清除并写入删除墓碑防止恢复回流。</li>
+    <li>注销账户：会话立即失效并清理名下全部文稿；到期未删文稿由定时任务自动清理。</li>
   </ul>
 
-  <h2>5. AI 生成内容标识</h2>
-  <p>导出文件会在文档属性里记录"本文含经用户审核的 AI 修改建议"（含内容编号与映射段数）；正文声明为可选项，需要时由运营者开启。</p>
-  <p><strong>说明：</strong>自定义元数据不等于符合《人工智能生成合成内容标识办法》的显式/隐式标识要求，相关技术方案仍在按主管部门要求核实与补齐。</p>
-
-  <h2>6. 联系与投诉</h2>
+  <h2>5. 联系与反馈</h2>
   <ul>
-    <li>运营者：个人开发者 · 站点 wenyutext.site（备案办理中）</li>
-    <li>客服邮箱：1502697204@qq.com</li>
-    <li>投诉处理时限：待确认（正式开放前承诺并公示具体时限）</li>
+    <li>运营者：个人开发者 · 站点 wenyutext.site（ICP 备案办理中）</li>
+    <li>联系邮箱：<a href="mailto:1502697204@qq.com">1502697204@qq.com</a></li>
   </ul>
 
-  <p style="margin-top:26px"><a href="index.html">← 返回首页</a></p>
+  <p class="back-p"><a href="index.html">← 返回首页</a> · <a href="notes.html">使用说明</a> · <a href="terms.html">服务协议</a></p>
 </main>
 </body>
 </html>

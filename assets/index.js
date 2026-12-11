@@ -583,4 +583,11 @@
       }
     });
   }
+
+  var lmWxBtn = document.getElementById('lm-wx-btn');
+  if (lmWxBtn) {
+    lmWxBtn.addEventListener('click', function () {
+      showLoginFeedback('微信扫码登录已接入工作台后端 OAuth 接口；纯静态官网需待主站开放平台资质及域名备案核验后统一跳转扫码，当前可先点击下方「演示账号一键体验」。', false);
+    });
+  }
 })();

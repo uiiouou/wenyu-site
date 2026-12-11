@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学术实用工具箱 · 文语</title>
+<meta name="description" content="纯浏览器本地学术写作辅助工具箱：学术表达提示、词级 Diff 与保真核验、中英字数与引用统计、标点引文格式体检。">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="canonical" href="https://wenyutext.site/tools.html">
+<link rel="stylesheet" href="assets/tools.css?v=5c7051a0">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html"><span class="brand-square">文</span><span>文<em>语</em></span></a>
+    <nav class="nav-list" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link is-active" href="tools.html">实用工具</a>
+      <a class="nav-link" href="notes.html">使用说明</a>
+      <a class="nav-link" href="login.html">登录</a>
+      <a class="nav-cta" href="index.html#apply">申请开通</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-strip">
+  <div class="wrap-6xl">
+    <h1>学术实用<em>工具箱</em></h1>
+    <p>全部功能在当前浏览器本地执行，不上传正文、不调外部模型接口、消耗 0 token；供投稿前快速自查，不替代第三方检测平台结果与人工学术核对。</p>
+    <div class="badge-strip">
+      <span class="badge-pill"><img src="assets/badge_diff.png" alt="表达自检">学术表达本地提示</span>
+      <span class="badge-pill"><img src="assets/badge_shield.png" alt="保真校验">词级 Diff · 六重保真核验</span>
+      <span class="badge-pill"><img src="assets/badge_lock.png" alt="字数统计">中英字数与引用统计</span>
+      <span class="badge-pill"><img src="assets/badge_privacy.png" alt="格式体检">纯本地零上传</span>
+    </div>
+  </div>
+</section>
+
+<main class="tools-main">
+  <div class="wrap-6xl">
+    <div class="tool-tabs" role="tablist" aria-label="选择本地工具">
+      <button class="tool-tab" type="button" role="tab" aria-selected="true" data-tool-tab="hints">学术表达提示</button>
+      <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool-tab="diff">词级 Diff · 保真核验</button>
+      <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool-tab="stats">字数与引用统计</button>
+      <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool-tab="punct">标点与格式体检</button>
+    </div>
+
+    <section class="tool-panel" id="panel-hints">
+      <div class="tool-head">
+        <div>
+          <h2>学术表达提示（本地确定性规则）</h2>
+          <p>定位模板化套话、抽象名词堆叠、绝对化断言与超长分句，只给修改思路提示，不直接替代原意。</p>
+        </div>
+        <button class="primary-btn" id="run-hints-btn" type="button">立即检查表达</button>
+      </div>
+      <div class="preset-row">
+        <button class="pill-btn" type="button" data-hint-preset="0">示例：模板过渡开头</button>
+        <button class="pill-btn" type="button" data-hint-preset="1">示例：绝对化结论</button>
+      </div>
+      <textarea class="tool-input" id="hints-input" aria-label="输入待检查的中文学术段落">随着相关研究的不断深入，本文以坪坦河流域的风雨桥为研究对象，讨论地方性知识在桥梁日常维护中的运行机制与内在逻辑维度。值得注意的是，该方法必然显著提升了空间效率，具有重要的理论意义[1]。</textarea>
+      <div class="result-box" id="hints-output"></div>
+      <p class="notice-line">声明：规则提示仅辅助发现生硬或模板化表达，不表示任何第三方检测平台百分比。</p>
+    </section>
+
+    <section class="tool-panel" id="panel-diff" hidden>
+      <div class="tool-head">
+        <div>
+          <h2>双栏词级 Diff 与六重保真核验</h2>
+          <p>比较修改前后原文与改写稿，自动核对数字/百分比、引用锚点、否定词与限定词是否一致。</p>
+        </div>
+        <button class="primary-btn" id="run-diff-btn" type="button">生成对比并核验</button>
+      </div>
+      <div class="dual-grid">
+        <div>
+          <label class="field-label" for="diff-orig">修改前原文</label>
+          <textarea class="tool-input" id="diff-orig">本次调查共回收有效问卷 128 份，占比 55.5%。需要说明的是，该做法并未改变既有结构体系，结论基于试点样本[1]。</textarea>
+        </div>
+        <div>
+          <label class="field-label" for="diff-cand">修改后文本</label>
+          <textarea class="tool-input" id="diff-cand">本次调查回收有效问卷 128 份，占总样本的 55.5%。该做法并未改变既有结构体系，上述结论仅针对试点样本[1]。</textarea>
+        </div>
+      </div>
+      <div class="result-box">
+        <p class="result-title">词级差异预览与自动保真核对</p>
+        <div class="diff-prose" id="diff-render"></div>
+        <div class="guard-grid" id="diff-guards"></div>
+      </div>
+    </section>
+
+    <section class="tool-panel" id="panel-stats" hidden>
+      <div class="tool-head">
+        <div>
+          <h2>中英文字数与引用结构统计</h2>
+          <p>实时统计总字符数、汉字数、英文词数、数字串、引用锚点及平均句长。</p>
+        </div>
+      </div>
+      <textarea class="tool-input" id="stats-input" aria-label="输入待统计文本">实地测绘表明，试点区间共纳入 24 处传统木构节点，平均跨度 6.8 米；与既有文献中的同类样本相比[1][2]，该做法尚未证明在其他流域同样适用。</textarea>
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+
+    <section class="tool-panel" id="panel-punct" hidden>
+      <div class="tool-head">
+        <div>
+          <h2>标点与引文格式体检</h2>
+          <p>排查中文语境误用半角标点、重复标点、未闭合引号括号等常见录入疏漏。</p>
+        </div>
+        <button class="primary-btn" id="run-punct-btn" type="button">执行格式体检</button>
+      </div>
+      <textarea class="tool-input" id="punct-input" aria-label="输入待体检文本">本文调查发现,“地方性知识在日常维护中具有重要作用[1]。。但跨区域外推(如北方干冷气候区仍需更多案例支撑。</textarea>
+      <div class="result-box" id="punct-output"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap-6xl foot-row">
+    <span>© 2026 文语 · wenyutext.site · 不承诺第三方检测数值</span>
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="tools.html">实用工具</a>
+      <a href="login.html">登录</a>
+      <a href="notes.html">使用说明</a>
+      <a href="privacy.html">隐私说明</a>
+      <a href="terms.html">服务协议</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/tools.js?v=7fc1a60b" defer></script>
+</body>
+</html>

@@ -4,76 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>使用说明与限制 · 文语</title>
-<meta name="description" content="文语的开通方式、支持的格式与规模、明确不承诺的事项、AI 生成内容标识、运营者信息。">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<meta name="description" content="文语的开通方式、支持格式与规模、功能清单、合规承诺边界、AI 内容标识与联系渠道。">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="canonical" href="https://wenyutext.site/notes.html">
+<link rel="stylesheet" href="assets/notes.css?v=cdca07ee">
 </head>
 <body>
-<header class="top"><div class="wide">
-  <a class="brand" href="index.html">文语</a>
-  <nav><a href="index.html#features">功能</a><a href="index.html#shots">界面</a><a href="index.html#flow">流程</a><a href="notes.html">说明</a></nav>
-  <a class="apply" href="index.html#apply">申请使用</a>
-</div></header>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html"><span class="brand-square">文</span><span>文<em>语</em></span></a>
+    <nav class="nav-list" aria-label="主导航">
+      <a class="nav-link" href="index.html">首页</a>
+      <a class="nav-link" href="tools.html">实用工具</a>
+      <a class="nav-link is-active" href="notes.html">使用说明</a>
+      <a class="nav-link" href="login.html">登录</a>
+      <a class="nav-cta" href="index.html#apply">申请开通</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="doc-wrap">
+    <h1>使用说明与限制</h1>
+    <p class="meta">与 <a href="privacy.html">隐私与数据处理</a>、<a href="terms.html">服务协议</a> 共同适用</p>
+  </div>
+</section>
+
 <main class="doc">
-<h1>使用说明与限制</h1>
-<p class="meta">与<a href="privacy.html">隐私与数据处理</a>、<a href="terms.html">服务协议</a>共同适用</p>
+  <div class="badge-note-row">
+    <span class="badge-chip"><img src="assets/badge_lock.png" alt="格式锁定">26 类 Word XML 结构保护</span>
+    <span class="badge-chip"><img src="assets/badge_shield.png" alt="保真校验">6 重数字引用否定核对</span>
+    <span class="badge-chip"><img src="assets/badge_diff.png" alt="词级合成">词级 Diff · 逐句混拼</span>
+    <span class="badge-chip"><img src="assets/badge_privacy.png" alt="定时清理">默认 7 天自动清理</span>
+  </div>
 
-<h2>1. 开通方式</h2>
-<ol>
-<li>发邮件到 <a href="mailto:1502697204@qq.com" style="white-space:nowrap">1502697204@qq.com</a>，说明稿件类型与想解决的问题；</li>
-<li>收到开通通知后，你会得到一个账户（暂无公开注册）；</li>
-<li>功能可能调整，稿件请自留备份。</li>
-</ol>
+  <h2>1. 开通方式与登录说明</h2>
+  <ol>
+    <li>发送邮件至 <a class="no-wrap" href="mailto:1502697204@qq.com">1502697204@qq.com</a>，简述稿件学科方向与需求；</li>
+    <li>收到开通通知后即可使用独立工作台账户登录（支持邮箱密码、邮箱验证码及已认证后的微信开放平台扫码登录）；</li>
+    <li>官网中的 <a href="tools.html">学术实用工具箱</a> 与交互演示区全部在浏览器本地运行，无需登录即可体验。</li>
+  </ol>
 
-<h2>2. 支持的格式与规模</h2>
-<table>
-<tr><th>项目</th><th>说明</th></tr>
-<tr><td>文稿</td><td>.docx（文字型）；不支持扫描件、宏、嵌入对象、外部资源</td></tr>
-<tr><td>报告</td><td>文本层 PDF、UTF-8 TXT；不支持加密 PDF、扫描图片</td></tr>
-<tr><td>单篇规模</td><td>≤ 100,000 字 · ≤ 2000 段 · 上传 ≤ 8MB</td></tr>
-<tr><td>单段改写</td><td>20–3000 字；超长段落需先手动拆分</td></tr>
-<tr><td>导出</td><td>Word（.docx）；复杂结构段落会保留原文并逐段说明</td></tr>
-<tr><td>数据保留</td><td>默认 7 天，可随时删除；删除后内容与文件一并清除</td></tr>
-</table>
+  <h2>2. 支持的格式与规模</h2>
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>文稿</td><td>.docx（文字型）；不支持扫描件、宏、嵌入对象、外部资源</td></tr>
+    <tr><td>报告</td><td>文本层 PDF、UTF-8 TXT；不支持加密 PDF、扫描图片</td></tr>
+    <tr><td>单篇规模</td><td>≤ 100,000 字 · ≤ 2000 段 · 上传 ≤ 8MB</td></tr>
+    <tr><td>单段改写</td><td>20–3000 字；超长段落需先手动拆分</td></tr>
+    <tr><td>导出</td><td>Word（.docx）；复杂结构段落会保留原文并逐段说明</td></tr>
+    <tr><td>数据保留</td><td>默认 7 天，可随时删除；删除后内容与文件一并清除</td></tr>
+  </table>
 
-<h2>3. 功能状态</h2>
-<table>
-<tr><th>能力</th><th>状态</th></tr>
-<tr><td>导入原稿并逐段解析</td><td>可用</td></tr>
-<tr><td>导入检测报告</td><td>可用</td></tr>
-<tr><td>逐段生成一个改写候选</td><td>可用</td></tr>
-<tr><td>行内差异、逐句合成、人工审核</td><td>可用</td></tr>
-<tr><td>导出 .docx（保留加粗术语与上标引用）</td><td>可用</td></tr>
-<tr><td>账户与额度</td><td>邀请开通，额度按段落计</td></tr>
-<tr><td>多候选批量生成</td><td>未开放</td></tr>
-<tr><td>在线支付、订阅、分销</td><td>未开放；目前没有任何收费入口</td></tr>
-</table>
+  <h2>3. 功能清单</h2>
+  <table>
+    <tr><th>能力</th><th>状态说明</th></tr>
+    <tr><td>导入原稿并逐段解析（26 类结构锁定）</td><td>可用</td></tr>
+    <tr><td>导入检测报告并按三区比例排优先级</td><td>可用</td></tr>
+    <tr><td>逐段生成改写候选、词级 Diff 与逐句合成</td><td>可用</td></tr>
+    <tr><td>导出 .docx 快照（含 SHA-256 与格式映射）</td><td>可用</td></tr>
+    <tr><td>学术实用工具箱（表达提示 / Diff 核验 / 字数统计）</td><td>免费本地可用</td></tr>
+    <tr><td>微信扫码登录与邮箱验证码登录</td><td>随对应主体验证与部署开关启用</td></tr>
+  </table>
 
-<h2>4. 我们不做这些承诺</h2>
-<ul>
-<li>不承诺降到某个百分比，也不承诺通过任何平台检测；</li>
-<li>不把内部特征分当成知网等平台的检测结果；</li>
-<li>不保证语义完全等价，规则检查不能代替你的判断；</li>
-<li>不替你判断学术规范，请遵守所在院校与期刊的要求；</li>
-<li>不在未获授权时把你的文稿用于任何演示或案例。</li>
-</ul>
+  <h2>4. 我们不做这些承诺</h2>
+  <ul>
+    <li>不承诺降到某个百分比，也不承诺通过任何第三方平台检测；</li>
+    <li>不把内部表达提示当成知网等平台的检测结果；</li>
+    <li>不保证语义完全等价，规则检查不能代替作者自己的人工判断；</li>
+    <li>请在遵守所在院校与期刊学术规范的前提下使用本工具。</li>
+  </ul>
 
-<h2>5. 使用时请注意</h2>
-<ul>
-<li>只上传你有权处理的文稿，不要上传他人论文或保密材料；</li>
-<li>生成时只把你选中的那一段发送给第三方模型，不发送全文与检测报告；首次生成前需勾选告知；</li>
-<li>采纳前逐段核对事实、数字、否定、引用与术语。</li>
-</ul>
+  <h2>5. 使用与数据边界</h2>
+  <ul>
+    <li>只上传你有权处理的文稿，不要上传他人论文、涉密或无权公开的保密材料；</li>
+    <li>生成时仅发送所选单段至大模型，不自动发送全文与检测报告，绝不用于模型训练；</li>
+    <li>导出文件含经作者审核的 AI 辅助说明与元数据隐式标识；按适用要求如需调整，应遵循相关标识规范并留存记录。</li>
+  </ul>
 
-<h2>6. AI 生成内容标识</h2>
-<p>导出文件会在文档属性里记录“本文含经用户审核的 AI 修改建议”，正文声明为可选项。自定义元数据不等于已满足《人工智能生成合成内容标识办法》的全部要求，相关方案仍在按要求核实与补齐。</p>
+  <h2>6. 运营者与联系</h2>
+  <ul>
+    <li>运营者：个人开发者；站点域名 <span class="no-wrap">wenyutext.site</span>（ICP 备案办理中）</li>
+    <li>联系邮箱：<a class="no-wrap" href="mailto:1502697204@qq.com">1502697204@qq.com</a></li>
+  </ul>
 
-<h2>7. 运营者与联系</h2>
-<ul>
-<li>运营者：个人开发者；站点 wenyutext.site（备案办理中）</li>
-<li>邮箱：<a href="mailto:1502697204@qq.com" style="white-space:nowrap">1502697204@qq.com</a></li>
-<li>投诉处理时限：待确认，确定后在此公示</li>
-</ul>
-<p style="margin-top:28px"><a href="index.html">← 返回首页</a></p>
+  <div class="back-row">
+    <a class="back-btn" href="index.html">← 返回首页</a>
+    <a class="back-btn" href="tools.html">打开学术实用工具箱 →</a>
+  </div>
 </main>
 </body>
 </html>

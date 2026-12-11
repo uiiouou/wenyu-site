@@ -1307,6 +1307,25 @@
   .lm-demo-btn:hover{background:var(--purple-soft)}
   .lm-ext-link{font-size:12.5px;font-weight:600;color:#4B5563;text-decoration:none}
   .lm-ext-link:hover{color:var(--purple);text-decoration:underline}
+  .lm-wx-btn{
+    width:100%;
+    height:42px;
+    margin-top:10px;
+    border:0;
+    border-radius:12px;
+    background:#07C160;
+    color:#FFFFFF;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    cursor:pointer;
+    transition:background .15s var(--ease);
+  }
+  .lm-wx-btn:hover{background:#06AD56}
 
   @media(max-width:1024px){
     .carousel-arrow.prev{left:8px}
