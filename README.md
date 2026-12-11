@@ -1,10 +1,3 @@
-# 文语 · 静态展示站
+# 文语官网（wenyutext.site）
 
-中文学术文稿逐段改写工具的展示页（封闭测试阶段）。
-
-- 纯静态：HTML + CSS + 3 张合成截图；没有后端、没有上传入口、没有支付
-- 页面：首页 / 封闭测试说明 / 隐私与数据处理 / 服务协议 / 404
-- 截图均为合成文稿在隔离环境的渲染结果，不含任何真实论文或检测报告
-- 资源全部用相对路径，可直接挂在域名根或 `/<repo>/` 子路径
-
-`_headers`、`_redirects` 是 Cloudflare Pages / Netlify 的语法，GitHub Pages 会忽略。
+纯静态站，部署于 GitHub Pages。样式见 `assets/site.css`。
