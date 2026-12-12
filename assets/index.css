@@ -227,6 +227,7 @@
     padding:0 10px;
   }
   .yellow-sticker{
+    z-index:4;
     display:inline-flex;
     align-items:center;
     gap:4px;
@@ -250,8 +251,8 @@
   }
   .yellow-sticker.top-right{
     position:absolute;
-    top:-10px;
-    right:-12px;
+    top:-16px;
+    right:-18px;
     transform:rotate(2deg);
   }
   .hero-sub{
@@ -456,7 +457,7 @@
   }
 
   .hero-cta-row{
-    padding:6px 24px 22px;
+    padding:16px 24px 22px;
     text-align:center;
   }
   .hero-cta-wrap{position:relative;display:inline-block}
@@ -1327,6 +1328,45 @@
   }
   .lm-wx-btn:hover{background:#06AD56}
 
+  .mobile-menu-btn{
+    display:none;
+    height:34px;
+    padding:0 12px;
+    border-radius:999px;
+    border:1px solid var(--purple-border);
+    background:rgba(255,255,255,.88);
+    color:var(--purple-deep);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .mobile-nav{
+    position:absolute;
+    top:68px;
+    left:16px;
+    right:16px;
+    background:rgba(255,255,255,.98);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--purple-border);
+    border-radius:16px;
+    box-shadow:0 20px 44px rgba(91,33,182,.18);
+    padding:12px;
+    display:grid;
+    gap:4px;
+    z-index:70;
+  }
+  .mobile-nav[hidden]{display:none}
+  .mobile-nav a{
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:14.5px;
+    font-weight:600;
+    color:#1F2937;
+    text-decoration:none;
+  }
+  .mobile-nav a:hover{background:var(--purple-faq);color:var(--purple)}
+
   @media(max-width:1024px){
     .carousel-arrow.prev{left:8px}
     .carousel-arrow.next{right:8px}
@@ -1342,7 +1382,9 @@
   }
   @media(max-width:720px){
     .topbar-inner{padding:0 16px}
+    .nav-list{gap:8px}
     .nav-list .nav-item-link,.nav-list .nav-item-btn{display:none}
+    .mobile-menu-btn{display:inline-flex;align-items:center;gap:4px}
     .yellow-sticker.top-left,.yellow-sticker.top-right{position:static;display:inline-flex;margin-bottom:8px;transform:none}
     .hero-cta-btn{width:100%;padding:14px 24px}
     .compat-grid{padding:0 8px}

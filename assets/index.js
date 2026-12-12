@@ -590,4 +590,34 @@
       showLoginFeedback('微信扫码登录已接入工作台后端 OAuth 接口；纯静态官网需待主站开放平台资质及域名备案核验后统一跳转扫码，当前可先点击下方「演示账号一键体验」。', false);
     });
   }
+
+  /* ---------- 10. 移动端导航抽屉 ---------- */
+  var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mobileNav.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!mobileNav.hidden && !mobileNav.contains(e.target) && e.target !== mobileMenuBtn) {
+        mobileNav.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        mobileNav.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 })();

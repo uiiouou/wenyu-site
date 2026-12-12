@@ -23,4 +23,7 @@
   .doc .notice{margin:16px 0;padding:14px 16px;border:1px solid var(--purple-border);background:var(--purple-faq);color:#4C1D95;border-radius:10px;font-size:13.5px;line-height:1.8}
   .doc a{color:var(--purple);font-weight:600;text-decoration:none}
   .back-p{margin-top:28px}
-  @media(max-width:720px){.nav-list .nav-link{display:none}}
+  @media(max-width:720px){
+    .nav-list{gap:6px}
+    .nav-link{padding:6px 8px;font-size:13px}
+  }

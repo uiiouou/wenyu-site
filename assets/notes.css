@@ -33,4 +33,8 @@
   .back-btn{padding:10px 20px;border-radius:999px;border:1px solid var(--purple-border);background:var(--purple-faq);color:var(--purple);font-weight:700;font-size:14px;text-decoration:none}
   .back-btn:hover{background:var(--purple-soft)}
   .no-wrap{white-space:nowrap}
-  @media(max-width:720px){.nav-list .nav-link{display:none}}
+  @media(max-width:720px){
+    .nav-list{gap:6px}
+    .nav-link{padding:6px 8px;font-size:13px}
+    .nav-cta{display:none}
+  }
