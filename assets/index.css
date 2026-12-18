@@ -170,12 +170,13 @@
     gap:48px;
     align-items:center;
   }
+  .hero-grid > div{min-width:0}
   .hero-h1{
     margin:0 0 18px;
     font-family:var(--sans);
-    font-size:42px;
+    font-size:40px;
     font-weight:800;
-    line-height:1.22;
+    line-height:1.24;
     letter-spacing:-.025em;
     color:#0F172A;
   }
@@ -230,6 +231,8 @@
     display:inline-flex;
     align-items:center;
     gap:8px;
+    flex-wrap:wrap;
+    max-width:100%;
     padding:6px 12px;
     border-radius:999px;
     background:var(--blue-soft);
@@ -246,6 +249,7 @@
     border-radius:16px;
     padding:12px;
     box-shadow:0 20px 44px -12px rgba(15,23,42,.12);
+    min-width:0;
   }
   .hero-chrome{
     display:flex;
@@ -292,6 +296,7 @@
     padding:28px 26px;
     box-shadow:0 4px 16px rgba(15,23,42,.04);
     transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+    min-width:0;
   }
   .feat-card:hover{
     transform:translateY(-2px);
@@ -328,6 +333,7 @@
     border-radius:14px;
     padding:28px 26px;
     box-shadow:0 2px 10px rgba(15,23,42,.03);
+    min-width:0;
   }
   .scene-tag{
     display:inline-block;
@@ -363,6 +369,7 @@
     border-radius:12px;
     background:var(--bg-slate);
     border:1px solid var(--line);
+    min-width:0;
   }
   .adv-icon{
     width:36px;
@@ -393,6 +400,7 @@
     align-items:center;
     justify-content:space-between;
     margin-bottom:28px;
+    gap:12px;
   }
   .guides-bar h2{
     margin:0;
@@ -406,6 +414,7 @@
     font-weight:600;
     color:var(--blue);
     text-decoration:none;
+    white-space:nowrap;
   }
   .guides-more:hover{text-decoration:underline}
 
@@ -419,6 +428,8 @@
     border:1px solid var(--line);
     border-radius:14px;
     padding:24px;
+    min-width:0;
+    overflow:hidden;
   }
   .list-card-title{
     margin:0 0 16px;
@@ -428,7 +439,12 @@
     padding-bottom:12px;
     border-bottom:1px solid var(--line);
   }
-  .tut-list,.news-list{display:grid;gap:12px}
+  .tut-list,.news-list{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    min-width:0;
+  }
   .tut-item{
     display:flex;
     align-items:center;
@@ -438,6 +454,8 @@
     color:var(--ink-body);
     text-decoration:none;
     transition:background .15s ease;
+    min-width:0;
+    max-width:100%;
   }
   .tut-item:hover{background:var(--bg-slate);text-decoration:none}
   .tut-num{
@@ -474,6 +492,8 @@
     color:var(--ink-body);
     text-decoration:none;
     transition:background .15s ease;
+    min-width:0;
+    max-width:100%;
   }
   .news-item:hover{background:var(--bg-slate);text-decoration:none}
   .news-top{
@@ -482,8 +502,11 @@
     justify-content:space-between;
     gap:12px;
     margin-bottom:3px;
+    min-width:0;
   }
   .news-title{
+    flex:1;
+    min-width:0;
     font-size:14.5px;
     font-weight:600;
     color:#0F172A;
@@ -547,12 +570,11 @@
     color:var(--blue);
   }
   .faq-panel{
-    padding:0 20px 18px;
+    padding:14px 20px 18px;
     font-size:14.5px;
     color:var(--ink-muted);
     line-height:1.7;
     border-top:1px solid #F1F5F9;
-    padding-top:14px;
   }
 
   /* 8. 底部行动召唤区 + 页脚 */
@@ -621,6 +643,7 @@
     border-radius:12px;
     background:#1E293B;
     border:1px solid #334155;
+    max-width:100%;
   }
   .qr-placeholder{
     width:56px;
@@ -636,7 +659,7 @@
     line-height:1.25;
     flex:none;
   }
-  .support-meta{font-size:13px;color:#E2E8F0}
+  .support-meta{font-size:13px;color:#E2E8F0;min-width:0}
   .support-meta small{display:block;color:#94A3B8;margin-bottom:4px}
   .copy-btn{
     margin-left:8px;
@@ -685,17 +708,21 @@
   .mobile-tabbar{display:none}
 
   @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr;gap:32px}
-    .grid-3{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+    .grid-3{grid-template-columns:minmax(0,1fr)}
     .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .grid-2{grid-template-columns:1fr}
-    .footer-top{grid-template-columns:1fr;gap:32px}
+    .grid-2{grid-template-columns:minmax(0,1fr)}
+    .footer-top{grid-template-columns:minmax(0,1fr);gap:32px}
   }
   @media (max-width:768px){
     body{padding-bottom:66px}
+    .wrap-main{padding:0 16px}
+    .faq-wrap{padding:0 16px}
     .nav-links{display:none}
     .hero-section{padding:52px 0}
-    .hero-h1{font-size:31px}
+    .hero-h1{font-size:29px}
+    .list-card{padding:18px 14px}
+    .tut-item,.news-item{padding:9px 8px}
     .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
     .mobile-tabbar{
       display:grid;
