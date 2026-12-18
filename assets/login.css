@@ -283,6 +283,7 @@
     transition:background .16s var(--ease);
   }
   .submit-btn:hover{background:var(--purple-hover)}
+  .direct-wb-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:14px}
 
   .apply-box{
     padding:16px;

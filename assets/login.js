@@ -87,7 +87,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMsg('请输入正确的邮箱格式。', false); return; }
       if (pw.length < 6) { showMsg('密码长度需不少于 6 位。', false); return; }
       if (!agree) { showMsg('请先勾选同意服务协议与隐私说明。', false); return; }
-      showMsg('官网为纯静态展示站，未接云端账号库；正式开通请发送邮件至 1502697204@qq.com，或点击「演示账号一键体验」。', false);
+      showMsg('正式账号请点击上方「前往正式工作台登录 →」进入 beta.wenyutext.site 登录；尚未开通账号请发邮件至 1502697204@qq.com。', false);
     });
   }
 
@@ -100,7 +100,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMsg('请输入正确的邮箱格式。', false); return; }
       if (!/^\d{6}$/.test(code)) { showMsg('请输入 6 位数字验证码。', false); return; }
       if (!agree) { showMsg('请先勾选同意服务协议与隐私说明。', false); return; }
-      showMsg('官网为纯静态展示站，未接云端账号库；如需体验已登录态请点击「演示账号一键体验」。', false);
+      showMsg('正式账号请点击上方「前往正式工作台登录 →」进入 beta.wenyutext.site 登录；尚未开通账号请发邮件至 1502697204@qq.com。', false);
     });
   }
 
