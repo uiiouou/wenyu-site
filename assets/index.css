@@ -1058,6 +1058,8 @@
     font-size:12.5px;
     color:#6B7280;
   }
+  .footer-bottom a{color:#4B5563;text-decoration:none}
+  .footer-bottom a:hover{color:var(--purple);text-decoration:underline}
 
   /* ---------- 灯箱 ---------- */
   dialog.lightbox{
