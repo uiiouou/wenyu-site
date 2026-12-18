@@ -7,7 +7,7 @@
 <meta name="description" content="文语面向中文学术文稿：支持 .docx 与文本层 PDF/TXT 报告导入，逐段词级对比、逐句自由合成、26 类 Word 格式锁定、6 重保真校验原位写回。">
 <meta name="robots" content="index,follow">
 <meta name="msvalidate.01" content="AACB0423FD0FA300639E0EAE8C725946">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%237C3AED%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232563EB%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2721%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27serif%27%3E文%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="canonical" href="https://wenyutext.site/">
 <meta property="og:type" content="website">
@@ -16,580 +16,385 @@
 <meta property="og:url" content="https://wenyutext.site/">
 <meta property="og:image" content="https://wenyutext.site/assets/workspace.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/index.css?v=5b8d40c8">
+<link rel="stylesheet" href="assets/index.css?v=7070f1ef">
 </head>
-<body>
+<body id="top">
 
-<canvas id="paper-grain" aria-hidden="true"></canvas>
+<!-- 1. 顶部公告条 + 吸顶主导航栏 -->
+<div class="announce-bar" id="announce-bar" role="region" aria-label="站点公告">
+  <span class="announce-text">公告：已完成 ICP 备案（湘ICP备2026063022号），云端工作台支持逐段审校与兑换码充值</span>
+  <button class="announce-close" id="announce-close" type="button" aria-label="关闭公告">×</button>
+</div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand-link" href="#hero">
-      <span class="brand-square">文</span>
-      <span>文<em>语</em></span>
+<header class="site-nav">
+  <div class="wrap-main nav-inner">
+    <a class="brand-link" href="#top">
+      <span class="brand-mark">文</span>
+      <span>文语</span>
     </a>
 
-    <nav class="nav-list" aria-label="主导航">
-      <a class="nav-item-link is-active" href="#hero">首页</a>
-      <button class="nav-item-btn" id="mega-toggle" type="button" aria-expanded="false" aria-controls="mega-menu">
-        <span>核心功能</span>
-        <svg class="nav-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>
-      </button>
-      <a class="nav-item-link" href="tools.html">实用工具</a>
-      <a class="nav-item-link" href="notes.html">使用说明</a>
-      <a class="nav-item-link" href="#faq">常见问题</a>
-      <a class="nav-item-link" href="#apply">联系我们</a>
-      <a class="nav-item-link" href="https://beta.wenyutext.site/workspace">在线工作台</a>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">导航 ▾</button>
-      <a class="nav-pill-cta" href="https://beta.wenyutext.site/login">
-        <span>登录工作台</span>
-        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
-      </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">核心功能</a>
+      <a href="#scenarios">使用场景</a>
+      <a href="#guides">使用指南</a>
+      <a href="#contact">联系客服</a>
     </nav>
 
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#hero">首页工作台</a>
-      <a href="tools.html">实用工具箱</a>
-      <a href="#compare">效果对比</a>
-      <a href="#faq">常见问题</a>
-      <a href="notes.html">使用说明</a>
-      <a href="https://beta.wenyutext.site/login">登录在线工作台 →</a>
-      <a href="#apply">申请开通</a>
-    </div>
-
-    <div class="mega-menu" id="mega-menu" hidden>
-      <div class="mega-grid">
-        <div>
-          <p class="mega-col-title">逐段审校能力</p>
-          <a class="mega-item" href="#compare">
-            <span class="mega-ico">比</span>
-            <span><strong class="mega-title">词级行内对比</strong><span class="mega-desc">高亮展示删除与新增，不做整段黑盒替换</span></span>
-          </a>
-          <a class="mega-item" href="#compare">
-            <span class="mega-ico">合</span>
-            <span><strong class="mega-title">逐句自由合成</strong><span class="mega-desc">零额外 token 混拼原句与改写建议</span></span>
-          </a>
-        </div>
-        <div>
-          <p class="mega-col-title">Word 保真守卫</p>
-          <a class="mega-item" href="#compat">
-            <span class="mega-ico">锁</span>
-            <span><strong class="mega-title">26 类结构锁定</strong><span class="mega-desc">公式、脚注、修订、超链接与上标原位保留</span></span>
-          </a>
-          <a class="mega-item" href="#compat">
-            <span class="mega-ico">核</span>
-            <span><strong class="mega-title">六重规则校验</strong><span class="mega-desc">数字单位、引用锚点与否定辖域自动核对</span></span>
-          </a>
-        </div>
-        <div>
-          <p class="mega-col-title">报告与安全</p>
-          <a class="mega-item" href="#compare">
-            <span class="mega-ico">区</span>
-            <span><strong class="mega-title">三区报告联动</strong><span class="mega-desc">读取文本层 PDF/TXT 比例排定处理优先级</span></span>
-          </a>
-          <a class="mega-item" href="privacy.html">
-            <span class="mega-ico">清</span>
-            <span><strong class="mega-title">7 天自动清理</strong><span class="mega-desc">不用于模型训练，支持导出 SHA-256 快照</span></span>
-          </a>
-        </div>
-      </div>
-      <div class="mega-foot">
-        <span>专注中文学术文稿的表达优化与格式原位写回</span>
-        <a href="tools.html">打开学术实用工具箱 →</a>
-      </div>
+    <div class="nav-actions">
+      <a class="nav-login" href="https://beta.wenyutext.site/login">登录</a>
+      <a class="nav-cta" href="https://beta.wenyutext.site/login">免费体验</a>
     </div>
   </div>
-  <div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scroll-fill"></div></div>
 </header>
 
-<section class="hero-band" id="hero">
-  <div class="container-4xl">
-    <h1 class="hero-title">降<em>痕</em> · 降<em>AI</em></h1>
-
-    <div class="hero-sub-wrap">
-      <span class="yellow-sticker top-left">26 类 Word 格式原位锁定 · 6 重保真校验</span>
-      <a class="hero-sub" href="#compare">
-        <span>中文学术文稿逐段改写，数字引用</span>
-        <span class="hero-mono-pill">0 篡改</span>
-        <span>原位写回</span>
-      </a>
-    </div>
-
-    <p class="hero-trust">词级行内对比 · 逐句自由合成 · 默认 7 天自动清理</p>
-
-    <div class="nb-tag-row" aria-label="核心特性视觉标签">
-      <a class="nb-tag-pill" href="#compat"><img class="nb-tag-thumb" src="assets/badge_lock.png" alt="Word 格式锁徽标"><span>26 类 Word 格式锁</span></a>
-      <a class="nb-tag-pill" href="#compare"><img class="nb-tag-thumb" src="assets/badge_shield.png" alt="保真守卫徽标"><span>6 重保真守卫</span></a>
-      <a class="nb-tag-pill" href="#compare"><img class="nb-tag-thumb" src="assets/badge_diff.png" alt="词级对比徽标"><span>词级对比 · 逐句合成</span></a>
-      <a class="nb-tag-pill" href="#faq"><img class="nb-tag-thumb" src="assets/badge_privacy.png" alt="定时清理徽标"><span>7 天自动清理</span></a>
-    </div>
-
-    <div class="hero-card" aria-label="文语交互演示卡片">
-      <div class="hero-tab-bar" id="hero-tab-bar" data-active="doc" role="tablist">
-        <span class="tab-slider" aria-hidden="true"></span>
-        <button class="hero-tab-btn" type="button" role="tab" aria-selected="true" data-hero-tab="doc">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span>示例文稿体验</span>
-        </button>
-        <button class="hero-tab-btn" type="button" role="tab" aria-selected="false" data-hero-tab="text">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>粘贴文本试看</span>
-        </button>
+<main>
+  <!-- 2. 首屏 Hero 区 -->
+  <section class="hero-section">
+    <div class="wrap-main hero-grid">
+      <div>
+        <h1 class="hero-h1">让论文表达优化与降痕更轻松</h1>
+        <p class="hero-sub">面向中文学术文稿的逐段审校工作台，自动锁定公式、脚注与上标引用，词级对比确认后再原位写回导出 Word。</p>
+        <div class="hero-cta-row">
+          <a class="btn-hero-primary" href="https://beta.wenyutext.site/login">立即免费体验</a>
+          <a class="btn-hero-secondary" href="#guides">查看使用教程</a>
+        </div>
+        <div class="hero-hook">
+          <span>本地<a href="tools.html">学术工具箱</a>免费直用 · 工作台支持邮箱与兑换码快速开通</span>
+        </div>
       </div>
 
-      <div class="hero-divider" aria-hidden="true"></div>
+      <div class="hero-visual">
+        <div class="hero-chrome">
+          <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>beta.wenyutext.site · 在线审校工作台预览</span>
+        </div>
+        <img src="assets/workspace.png" alt="文语工作台词级对比与逐句审校界面">
+      </div>
+    </div>
+  </section>
 
-      <div class="hero-panel" id="panel-doc">
-        <div class="drop-zone-box">
-          <div class="doc-icon-box" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+  <!-- 3. 核心功能介绍区（3 列） -->
+  <section class="section-white" id="features">
+    <div class="wrap-main">
+      <div class="sec-head">
+        <h2 class="sec-title">核心功能</h2>
+        <p class="sec-desc">围绕中文学术写作痛点设计，改得自然、审得清楚、导回不乱版</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </div>
-          <p class="drop-title">选择合成示例文稿，即时预览逐段改写与格式锁定</p>
-          <p class="drop-sub">正式版支持 .docx / 文本层 PDF / TXT 报告导入 · 官网演示仅加载内置合成样本</p>
+          <h3>智能语义优化</h3>
+          <p>剔除高频过渡套话与机械排比，逐段展示红删绿增词级对比并支持逐句混拼。</p>
+        </article>
 
-          <div class="sample-pills" role="group" aria-label="选择示例段落">
-            <button class="sample-pill" type="button" data-sample-idx="0" aria-pressed="true">加粗与上标 [1]</button>
-            <button class="sample-pill" type="button" data-sample-idx="1" aria-pressed="false">统计与数字 128 份</button>
-            <button class="sample-pill" type="button" data-sample-idx="2" aria-pressed="false">否定与限定辖域</button>
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
+          <h3>26 类格式锁定</h3>
+          <p>自动识别并保护 Word 公式、脚注、修订记录、超链接与文献上标，原位写回不跑版。</p>
+        </article>
 
-          <div class="sample-preview-strip">
-            <div class="sample-preview-meta">
-              <span id="hero-sample-tag">示例 01 · 建筑田野调查段落</span>
-              <span class="sample-badge" id="hero-sample-guard">加粗术语 + 上标引用锁定</span>
-            </div>
-            <div id="hero-sample-orig"></div>
+        <article class="feat-card">
+          <div class="feat-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>六重保真校验</h3>
+          <p>自动核对阿拉伯数字、计量单位、引用编号与否定限定词，防篡改实验数据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 应用场景区（#F8FAFC，3 列） -->
+  <section class="section-slate" id="scenarios">
+    <div class="wrap-main">
+      <div class="sec-head">
+        <h2 class="sec-title">应用场景</h2>
+        <p class="sec-desc">适配不同阶段的中文研究写作与格式精修需求</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="scene-card">
+          <span class="scene-tag">学位论文</span>
+          <h3>硕博与毕业论文定稿润色</h3>
+          <p>整篇导入自动分高风险优先级处理，完整保留复杂目录、图表题注与上标引用。</p>
+        </article>
+
+        <article class="scene-card">
+          <span class="scene-tag">期刊投稿</span>
+          <h3>学术表述规范与节奏梳理</h3>
+          <p>改善大模型辅助起草留下的模板化句式，由作者逐句终审拍板并导出可追溯快照。</p>
+        </article>
+
+        <article class="scene-card">
+          <span class="scene-tag">报告联动</span>
+          <h3>结合检测报告精准改写</h3>
+          <p>支持导入文本层 PDF 与 TXT 报告按前中后三区排序定位，低风险段落保持原文不动。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 特色优势区（4 列 / 移动端 2x2） -->
+  <section class="section-white" id="advantages">
+    <div class="wrap-main">
+      <div class="sec-head">
+        <h2 class="sec-title">为什么选择我们</h2>
+        <p class="sec-desc">克制、透明、可控的学术文本审校工具</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="adv-item">
+          <div class="adv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+          </div>
+          <h3>应用灵活</h3>
+          <p>支持单段精修与一键整篇改写，整篇与单段切换审校并可单独导出分段标注稿。</p>
+        </div>
+
+        <div class="adv-item">
+          <div class="adv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>效果可靠</h3>
+          <p>逐句对照可随时回退或混拼原句，绝不向导出文件中伪造不存在的数据或文献。</p>
+        </div>
+
+        <div class="adv-item">
+          <div class="adv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>技术领先</h3>
+          <p>基于 Word Run 级 XML 锚点拆解与映射写回技术，攻克混排加粗与上标丢失难题。</p>
+        </div>
+
+        <div class="adv-item">
+          <div class="adv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          </div>
+          <h3>隐私安全</h3>
+          <p>稿件绝不用于模型训练，默认 7 天自动清理并支持随时在工作台手动销毁历史文件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 资讯与使用教程区（左右 50% / 50%） -->
+  <section class="section-slate" id="guides">
+    <div class="wrap-main">
+      <div class="guides-bar">
+        <h2>使用指南与资讯</h2>
+        <a class="guides-more" href="notes.html">查看更多 →</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="list-card">
+          <h3 class="list-card-title">使用教程</h3>
+          <div class="tut-list">
+            <a class="tut-item" href="notes.html">
+              <span class="tut-num">1</span>
+              <span class="tut-title">上传 Word 原稿并理解 26 类只读格式保护机制</span>
+              <span class="item-date">2026-12-18</span>
+            </a>
+            <a class="tut-item" href="notes.html">
+              <span class="tut-num">2</span>
+              <span class="tut-title">如何导入文本层 PDF / TXT 检测报告做高风险排序</span>
+              <span class="item-date">2026-12-16</span>
+            </a>
+            <a class="tut-item" href="tools.html">
+              <span class="tut-num">3</span>
+              <span class="tut-title">免登录使用本地学术表达自查、词级 Diff 与标点体检</span>
+              <span class="item-date">2026-12-14</span>
+            </a>
+            <a class="tut-item" href="notes.html">
+              <span class="tut-num">4</span>
+              <span class="tut-title">审校后导出完整 Word 与分段标注对照稿操作说明</span>
+              <span class="item-date">2026-12-12</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <h3 class="list-card-title">最新资讯</h3>
+          <div class="news-list">
+            <a class="news-item" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+              <div class="news-top">
+                <span class="news-title">文语域名完成工信部 ICP 备案并切入国内云节点</span>
+                <span class="item-date">2026-12-18</span>
+              </div>
+              <p class="news-excerpt">备案号湘ICP备2026063022号正式启用，官网与工作台全站走国内 HTTPS 直连。</p>
+            </a>
+            <a class="news-item" href="https://beta.wenyutext.site/plans">
+              <div class="news-top">
+                <span class="news-title">工作台新增兑换码充值与整篇连续视图导出能力</span>
+                <span class="item-date">2026-12-18</span>
+              </div>
+              <p class="news-excerpt">支持一键整篇顺序改写、全部采纳以及完整 Word 叠加分段标注快照同步下载。</p>
+            </a>
+            <a class="news-item" href="notes.html">
+              <div class="news-top">
+                <span class="news-title">六重保真守卫升级：加强否定辖域与限定词拦截</span>
+                <span class="item-date">2026-12-15</span>
+              </div>
+              <p class="news-excerpt">针对“并未”“尚待验证”等学术关键限定语建立严格守卫，降低语义偏移风险。</p>
+            </a>
+            <a class="news-item" href="privacy.html">
+              <div class="news-top">
+                <span class="news-title">发布文语数据处理与 7 天自动清理透明说明书</span>
+                <span class="item-date">2026-12-10</span>
+              </div>
+              <p class="news-excerpt">公开单段上下文最小化传输边界、删除墓碑机制与 SHA-256 导出校验规范。</p>
+            </a>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="hero-panel" id="panel-text" hidden>
-        <textarea class="hero-textarea" id="hero-textarea" maxlength="6000" aria-label="试看输入文本"></textarea>
-        <div class="text-stats-bar">
-          <span>本地规则即时检查（不发送外部请求）</span>
-          <div class="text-stats-chips" id="hero-text-stats"></div>
-        </div>
+  <!-- 7. 常见问题 FAQ（居中 800px，默认全部收起） -->
+  <section class="section-white" id="faq">
+    <div class="faq-wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">常见问题</h2>
+        <p class="sec-desc">点击问题标题展开详细解答</p>
       </div>
 
-      <div class="hero-cta-row">
-        <div class="hero-cta-wrap">
-          <span class="yellow-sticker top-right">不训模型 · 随时销毁</span>
-          <button class="hero-cta-btn" id="hero-go-btn" type="button">立即查看对比效果 →</button>
-        </div>
+      <div class="faq-list" id="faq-list">
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>文语和普通大模型直接改写整篇论文有什么区别？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>文语会按 Word XML Run 拆解段落，自动锁定加粗、上标引用、公式与脚注结构，再对每段生成结果做数字、单位与否定词保真校验，并支持逐句对照混拼后原位写回导出。</div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>导出 Word 时会破坏论文里的公式、脚注或文献编号吗？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>不会。含有 OMML 公式、修订、脚注、超链接或内容控件等 26 类复杂结构的片段会在解析阶段锁定保护、保留原文不写坏；普通混排上标与加粗按 Run 级原位映射还原。</div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>必须先购买第三方检测报告才能使用文语吗？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>不需要。直接上传 .docx 原稿或粘贴文本即可开始逐段优化；若已有文本层 PDF / TXT 检测报告，可一并导入做三区风险优先级排序。</div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>逐句混拼原句与改写句会重复扣费吗？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>不会。工作台内的「逐句自由合成」与词级对比完全在已生成候选结果上即时拼合，切换句子与多次导出 Word 均消耗 0 额度。</div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>上传的论文稿件会被拿去训练大模型吗？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>绝不用于模型训练。工作台采用按段最小化发送，原稿与导出快照默认 7 天后自动清理，你也可以在「文稿历史」随时一键删除。</div>
+        </article>
+
+        <article class="faq-item">
+          <button class="faq-btn" type="button" aria-expanded="false">
+            <span>如何获取工作台账号或充值额度？是否包过第三方检测？</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" hidden>可点击页面底部客服邮箱联系开通账号与获取兑换码，在工作台「套餐」或「个人设置」输码即时到账。本站不承诺任何第三方检测平台的固定百分比，请作者在遵守学术规范的前提下复核定稿。</div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="compat-band" id="compat">
-  <div class="container-6xl">
-    <h2 class="compat-title">支持主流学术稿件与检测报告解析需求</h2>
-    <p class="compat-sub">不同检测平台的算法与阈值存在差异，请结合原稿格式与学术规范人工复核</p>
+  <!-- 8. 底部行动召唤区（Footer CTA） -->
+  <section class="footer-cta">
+    <h2>保留学术原意与 Word 排版，从第一段审校开始</h2>
+    <a class="cta-white-btn" href="https://beta.wenyutext.site/login">免费开始使用</a>
+  </section>
+</main>
 
-    <div class="compat-grid">
-      <div class="compat-card"><img class="compat-thumb" src="assets/badge_lock.png" alt="格式锁"><span class="compat-tag">DOCX</span><span>Word 原位写回</span></div>
-      <div class="compat-card"><span class="compat-tag">PDF</span><span>文本层三区报告</span></div>
-      <div class="compat-card dark"><span class="compat-tag">TXT</span><span>纯文本检测导入</span></div>
-      <div class="compat-card"><img class="compat-thumb" src="assets/badge_diff.png" alt="对比标记"><span class="compat-tag">RUN</span><span>加粗 / 斜体 / 上标锁定</span></div>
-      <div class="compat-card"><span class="compat-tag">26 类</span><span>公式脚注结构保护</span></div>
-      <div class="compat-card"><img class="compat-thumb" src="assets/badge_shield.png" alt="保真盾"><span class="compat-tag">6 重</span><span>数字单位保真校验</span></div>
-      <div class="compat-card"><span class="compat-tag">[1]</span><span>引用锚点原位防偏移</span></div>
-      <div class="compat-card"><img class="compat-thumb" src="assets/badge_privacy.png" alt="隐私清理"><span class="compat-tag">HASH</span><span>SHA-256 快照导出</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="compare-band" id="compare">
-  <div class="container-7xl">
-    <div class="compare-head">
-      <h2 class="compare-h2">逐段审校<em>效果对比</em></h2>
-      <p class="compare-sub">左看原文与风险标注，右看词级 Diff、逐句合成与真实隔离环境界面</p>
-    </div>
-
-    <div class="seg-wrap">
-      <div class="seg-track" role="tablist" aria-label="切换对比样本">
-        <button class="seg-tab" type="button" role="tab" aria-selected="true" data-cmp-tab="0">加粗与上标</button>
-        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-cmp-tab="1">统计与数字</button>
-        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-cmp-tab="2">否定与限定</button>
-        <button class="seg-tab" type="button" role="tab" aria-selected="false" data-cmp-tab="3">真实界面截图</button>
-      </div>
-    </div>
-
-    <div class="compare-stage-wrap">
-      <button class="carousel-arrow prev" id="cmp-prev" type="button" aria-label="上一组对比">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-
-      <div class="compare-grid">
-        <div>
-          <div class="cmp-col-head">
-            <span class="cmp-label">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span>优化前</span>
-            </span>
-            <span class="cmp-metric-red" id="cmp-before-metric">套话堆叠</span>
-          </div>
-          <div class="cmp-surface before" id="cmp-before-card"></div>
-        </div>
-
-        <button class="center-arrow-badge" id="cmp-next-center" type="button" title="切换下一组示例" aria-label="切换下一组示例">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-        </button>
-
-        <div>
-          <div class="cmp-col-head">
-            <span class="cmp-label">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>优化后</span>
-            </span>
-            <span class="cmp-metric-green" id="cmp-after-metric">保真 6/6 ✓</span>
-          </div>
-          <div class="cmp-surface after" id="cmp-after-card"></div>
-        </div>
-      </div>
-
-      <button class="carousel-arrow next" id="cmp-next" type="button" aria-label="下一组对比">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-
-    <div class="cmp-dots" role="group" aria-label="对比幻灯片指示器">
-      <button class="cmp-dot" type="button" data-dot="0" aria-current="true" aria-label="第 1 组"></button>
-      <button class="cmp-dot" type="button" data-dot="1" aria-current="false" aria-label="第 2 组"></button>
-      <button class="cmp-dot" type="button" data-dot="2" aria-current="false" aria-label="第 3 组"></button>
-      <button class="cmp-dot" type="button" data-dot="3" aria-current="false" aria-label="第 4 组"></button>
-    </div>
-  </div>
-</section>
-
-<section class="faq-band" id="faq">
-  <div class="container-4xl">
-    <div class="faq-head">
-      <h2 class="faq-h2"><span class="faq-qmark">?</span><span>常见问题</span></h2>
-      <p class="faq-sub">点击问题查看详细解答 · 共 8 个问题</p>
-    </div>
-
-    <div class="faq-list" id="faq-list">
-      <article class="faq-card is-open">
-        <button class="faq-trigger" type="button" aria-expanded="true">
-          <span class="faq-num">1</span>
-          <h3 class="faq-q">文语和普通大模型直接整段润色有什么区别？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body">
-          <p>文语按段解析 Word 文档中的格式 run，自动锁定加粗术语、上标引用、数字单位、否定词与限定条件，通过六重保真守卫校验后再展示词级 Diff；作者可以逐句自由决定保留原句或采用改写建议，确认后再原位写回导出，不做黑盒整篇改写。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">2</span>
-          <h3 class="faq-q">导出后的 Word 文档会破坏公式、脚注或文献上标吗？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>文语覆盖内容控件、修订、脚注、超链接、OMML 公式等 26 类 Word XML 结构锁定。包含复杂结构的片段以只读占位或原段方式保护，普通段落中的加粗、斜体与上标引用按 run 级映射原位保留。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">3</span>
-          <h3 class="faq-q">一定要先买第三方检测报告才能使用吗？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>不需要。纯 Word 原稿也可以直接导入逐段改写。如果你手头有文本层 PDF 或 TXT 检测报告，可一并导入做三区优先级排序，高风险段落优先看，低风险段落减少不必要改动；若报告缺失三区明细会如实留空，不拿估算值误导。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">4</span>
-          <h3 class="faq-q">改写过程会不会篡改实验数据或减弱否定语义？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>每段生成候选句后都会经过阿拉伯数字、度量单位、引用锚点、否定词（如“并未”“不适用”）及限定词辖域校验；未通过守卫的候选会被拦截或标提示，确保不新增原文没有的结论或参考文献。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">5</span>
-          <h3 class="faq-q">逐句自由合成会反复扣费或消耗额度吗？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>不会。工作台中的“逐句自由合成”和“词级 Diff 对比”完全在本地已返回的候选分句上即时拼合，切换原句/改写句不发起模型请求，消耗 0 token。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">6</span>
-          <h3 class="faq-q">支持哪些文件格式导入与导出？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>待处理文稿支持标准 .docx；辅助排序的检测报告支持文本层 PDF 与 TXT（扫描图片型 PDF 暂不支持直接解析）。审校定稿后导出为保留原格式的 .docx，并附带固定版本与 SHA-256 校验哈希。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">7</span>
-          <h3 class="faq-q">上传的稿件会用于模型训练或长期留存吗？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>绝不用于模型训练。工作台仅按单段发送上下文，原稿与导出快照默认在 7 天后自动清理，作者也可在工作台内随时手动销毁当次任务数据。</p>
-        </div>
-      </article>
-
-      <article class="faq-card">
-        <button class="faq-trigger" type="button" aria-expanded="false">
-          <span class="faq-num">8</span>
-          <h3 class="faq-q">如何开通完整版账号？是否保证特定检测数值？</h3>
-          <svg class="faq-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="faq-body" hidden>
-          <p>发送邮件至 1502697204@qq.com 简述稿件学科与使用需求即可开通。文语定位于学术表达规范化与格式无损审校工具，不承诺或担保任何第三方检测平台的具体百分比，请在遵守学术规范前提下复核定稿。</p>
-        </div>
-      </article>
-    </div>
-
-    <p class="faq-more">还有更多格式边界与技术细节？请查看 <a href="notes.html">使用说明与限制</a> 或在底部联系我们。</p>
-  </div>
-</section>
-
-<section class="guides-band" id="guides">
-  <div class="container-6xl">
-    <div class="guides-head">
-      <h2 class="guides-h2">使用指南与机制说明</h2>
-      <p class="guides-sub">了解文语的四步审校流程、格式锁定机制与学术合规边界</p>
-    </div>
-
-    <div class="guides-grid">
-      <a class="guide-item" href="notes.html">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">01 · 导入原稿与三区检测报告定位</h3>
-          <p class="guide-desc">上传 .docx 原稿建立不可变版本，可选导入文本层 PDF / TXT 报告，按前中后三区比例自动排出高风险优先段。</p>
-          <span class="guide-meta">步骤一 · 定位与排序</span>
-        </div>
-      </a>
-
-      <a class="guide-item" href="#compare">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">02 · 词级行内对比与逐句自由混拼</h3>
-          <p class="guide-desc">红删绿增清晰呈现每处词句变动，支持在同一段内把第 1 句原文和第 2 句改写建议无缝拼成定稿。</p>
-          <span class="guide-meta">步骤二 · 人工审校</span>
-        </div>
-      </a>
-
-      <a class="guide-item" href="#compat">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">03 · 26 类 Word XML 结构只读保护</h3>
-          <p class="guide-desc">从字段代码、OMML 公式、脚注尾注到上标文献编号，非纯文本节点在解析阶段即被锚定，避免写回跑版。</p>
-          <span class="guide-meta">步骤三 · 格式锁死</span>
-        </div>
-      </a>
-
-      <a class="guide-item" href="#compare">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">04 · 六重保真守卫与 SHA-256 导出校验</h3>
-          <p class="guide-desc">校验数字单位、引用编号与否定限定不漂移后才允许盖章写回，导出附带固定版本与可验证文件哈希。</p>
-          <span class="guide-meta">步骤四 · 保真导出</span>
-        </div>
-      </a>
-
-      <button class="guide-item" id="open-mobile-shot" type="button">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">05 · 移动端单段专注视图预览（点击看图）</h3>
-          <p class="guide-desc">在手机与窄屏设备上保留单段聚焦对比卡片，通勤或核对单段引用时也能随时确认修改。</p>
-          <span class="guide-meta">界面实拍 · 点击弹窗预览</span>
-        </div>
-      </button>
-
-      <a class="guide-item" href="privacy.html">
-        <span class="guide-bar" aria-hidden="true"></span>
-        <div>
-          <h3 class="guide-title">06 · 学术合规承诺与 7 天隐私自动清除</h3>
-          <p class="guide-desc">稿件内容绝不纳入模型训练集，最小化按段上下文处理，支持一键主动清除本地与云端临时记录。</p>
-          <span class="guide-meta">隐私与协议 · 默认 7 天清理</span>
-        </div>
-      </a>
-    </div>
-
-    <div class="guides-cta-wrap">
-      <a class="guides-more-btn" href="notes.html">查看完整使用说明 →</a>
-    </div>
-  </div>
-</section>
-
-<section class="cta-banner" id="apply">
-  <div class="container-4xl">
-    <h2>希望论文表达更自然？现在开始逐段审校</h2>
-    <p>优化中文学术表达与行文节奏，原位保留原意、数字与 Word 排版格式</p>
-    <div class="cta-row">
-      <a class="cta-btn-solid" href="https://beta.wenyutext.site/login">立即登录工作台 →</a>
-      <a class="cta-btn-outline" href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">发邮件申请开通</a>
-      <button class="cta-btn-outline" id="copy-email-btn" type="button">复制联系邮箱</button>
-    </div>
-    <p class="cta-pledge">联系邮箱：1502697204@qq.com <span class="copy-feedback" id="copy-status" aria-live="polite"></span> · 不用于模型训练 · 默认 7 天自动清理 · 支持 .docx / PDF / TXT</p>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="container-6xl">
+<!-- 页脚 -->
+<footer class="site-footer" id="contact">
+  <div class="wrap-main">
     <div class="footer-top">
-      <div class="footer-left">
-        <div class="footer-logo">文</div>
-        <p class="footer-intro">文语是面向中文学术文稿的逐段改写与格式无损审校工作台，通过词级对比、逐句合成、26 类 Word 结构锁定与六重保真校验，让每一次表达调整都清晰可追溯。</p>
-        <p class="footer-contact-title">联系我们（邮件申请开通与反馈）</p>
-        <a class="footer-email" href="mailto:1502697204@qq.com?subject=%E5%92%A8%E8%AF%A2%E6%96%87%E8%AF%AD">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>1502697204@qq.com</span>
-        </a>
-      </div>
-
-      <div class="footer-right">
-        <div>
-          <h4 class="footer-group-title">快速链接</h4>
-          <div class="footer-links-grid">
-            <a href="#hero">工作台首页</a>
-            <a href="#compare">效果对比</a>
-            <a href="https://beta.wenyutext.site/login">登录工作台</a>
-            <a href="tools.html">实用工具</a>
-            <a href="notes.html">使用说明</a>
-            <a href="privacy.html">隐私政策</a>
-            <a href="terms.html">服务协议</a>
-            <a href="#apply">申请开通</a>
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark">文</span>
+          <span>文语 · WENYU</span>
+        </div>
+        <p class="footer-intro">面向中文学术文稿的逐段优化与格式无损审校工作台，词级差异清晰可读，数字引用零篡改写回 Word。</p>
+        <div class="support-box">
+          <div class="qr-placeholder">客服<br>联系</div>
+          <div class="support-meta">
+            <small>开通账号 / 获取兑换码 / 售后反馈</small>
+            <span>邮箱：1502697204@qq.com</span>
+            <button class="copy-btn" id="copy-email-btn" type="button">复制</button>
+            <span class="copy-tip" id="copy-tip" aria-live="polite"></span>
           </div>
         </div>
-        <div>
-          <h4 class="footer-group-title">核心能力</h4>
-          <div class="footer-links-grid">
-            <a href="#compare">词级行内 Diff</a>
-            <a href="#compare">逐句自由合成</a>
-            <a href="#compare">格式 X 光拆解</a>
-            <a href="#compat">Word 原位写回</a>
-            <a href="#compat">26 类结构锁定</a>
-            <a href="#compat">六重保真守卫</a>
-            <a href="#guides">三区报告联动</a>
-            <a href="#guides">SHA-256 校验</a>
-          </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>产品与服务</h4>
+          <a href="#features">核心功能</a>
+          <a href="#scenarios">应用场景</a>
+          <a href="tools.html">本地实用工具箱</a>
+          <a href="https://beta.wenyutext.site/workspace">在线工作台</a>
+        </div>
+        <div class="footer-col">
+          <h4>帮助中心</h4>
+          <a href="notes.html">使用说明与限制</a>
+          <a href="#guides">使用教程</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://beta.wenyutext.site/plans">套餐与兑换码</a>
+        </div>
+        <div class="footer-col">
+          <h4>关于与协议</h4>
+          <a href="terms.html">服务协议</a>
+          <a href="privacy.html">隐私与数据处理</a>
+          <a href="https://beta.wenyutext.site/operator">经营者信息</a>
+          <a href="https://beta.wenyutext.site/login">工作台登录</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 文语 · wenyutext.site · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026063022号</a></span>
-      <span>不承诺第三方检测数值，请在遵守学术规范的前提下使用 · 邮箱：1502697204@qq.com</span>
+      <div>© 2026 文语 · wenyutext.site · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026063022号</a></div>
+      <div>AI 辅助修改需作者人工核对，不承诺任何第三方检测百分比，请在遵守学术规范的前提下使用</div>
     </div>
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="界面截图预览">
-  <div class="lb-head">
-    <span id="lb-caption">工作台界面预览</span>
-    <button class="lb-close" id="lb-close" type="button">关闭 [Esc]</button>
-  </div>
-  <img class="lb-img" id="lb-img" src="assets/workspace.png" alt="文语界面截图放大预览">
-  <div class="lb-switch-row">
-    <button class="sample-pill" type="button" data-lb-src="assets/report.png" data-lb-cap="三区检测报告定位视图">三区检测报告</button>
-    <button class="sample-pill" type="button" data-lb-src="assets/workspace.png" data-lb-cap="工作台：词级对比与逐句审校">桌面工作台</button>
-    <button class="sample-pill" type="button" data-lb-src="assets/mobile.png" data-lb-cap="移动端：单段专注复核">移动端单段视图</button>
-  </div>
-</dialog>
+<!-- 9. 移动端专属底部固定栏 -->
+<nav class="mobile-tabbar" aria-label="移动端快捷导航">
+  <a href="#top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span>首页</span>
+  </a>
+  <a href="#features">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    <span>核心功能</span>
+  </a>
+  <a href="#guides">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    <span>指南</span>
+  </a>
+  <a href="https://beta.wenyutext.site/login">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>个人中心</span>
+  </a>
+</nav>
 
-<dialog class="login-modal" id="login-modal" aria-label="登录文语工作台">
-  <div class="lm-head">
-    <div class="lm-brand">
-      <img class="lm-badge-img" src="assets/badge_shield.png" alt="文语保真盾">
-      <div>
-        <h3 class="lm-title">登录文语工作台</h3>
-        <p class="lm-sub">紫色主题版 · 原位保留 Word 格式审校</p>
-      </div>
-    </div>
-    <button class="lb-close" id="lm-close" type="button">关闭 [Esc]</button>
-  </div>
-
-  <div class="lm-body">
-    <div class="lm-tabs" role="tablist" aria-label="登录方式">
-      <button class="lm-tab" type="button" role="tab" aria-selected="true" data-l-tab="password">账号密码登录</button>
-      <button class="lm-tab" type="button" role="tab" aria-selected="false" data-l-tab="code">验证码登录</button>
-      <button class="lm-tab" type="button" role="tab" aria-selected="false" data-l-tab="apply">申请开通</button>
-    </div>
-
-    <form class="lm-panel" id="lm-panel-password" novalidate>
-      <div class="lm-field">
-        <label class="lm-label" for="lm-pw-email">绑定邮箱</label>
-        <input class="lm-input" id="lm-pw-email" type="email" placeholder="请输入开通时填写的邮箱" autocomplete="email">
-      </div>
-      <div class="lm-field">
-        <label class="lm-label" for="lm-pw-pass">登录密码</label>
-        <div class="lm-pw-wrap">
-          <input class="lm-input" id="lm-pw-pass" type="password" placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
-          <button class="lm-pw-eye" id="lm-pw-eye" type="button">显示</button>
-        </div>
-      </div>
-      <label class="lm-agree">
-        <input id="lm-pw-agree" type="checkbox" checked>
-        <span>已阅读并同意 <a href="terms.html" target="_blank">服务协议</a> 与 <a href="privacy.html" target="_blank">隐私说明</a>（7 天自动清理，不训模型）</span>
-      </label>
-      <button class="lm-submit" type="submit">立即登录 →</button>
-    </form>
-
-    <form class="lm-panel" id="lm-panel-code" hidden novalidate>
-      <div class="lm-field">
-        <label class="lm-label" for="lm-code-email">接收邮箱</label>
-        <input class="lm-input" id="lm-code-email" type="email" placeholder="请输入邮箱地址" autocomplete="email">
-      </div>
-      <div class="lm-field">
-        <label class="lm-label" for="lm-code-val">6 位验证码</label>
-        <div class="lm-code-row">
-          <input class="lm-input" id="lm-code-val" type="text" maxlength="6" placeholder="输入 6 位验证码">
-          <button class="lm-code-btn" id="lm-send-code" type="button">获取验证码</button>
-        </div>
-      </div>
-      <label class="lm-agree">
-        <input id="lm-code-agree" type="checkbox" checked>
-        <span>已阅读并同意 <a href="terms.html" target="_blank">服务协议</a> 与 <a href="privacy.html" target="_blank">隐私说明</a></span>
-      </label>
-      <button class="lm-submit" type="submit">验证并登录 →</button>
-    </form>
-
-    <div class="lm-panel" id="lm-panel-apply" hidden>
-      <div class="lm-apply-card">
-        <img src="assets/badge_privacy.png" alt="7 天自动清理与人工开通">
-        <p>文语按学科文稿开通正式账号：请发送邮件至 <strong>1502697204@qq.com</strong>，简要说明论文方向、预期字数及是否已有检测报告即可开通。</p>
-      </div>
-      <div class="lm-apply-btns">
-        <a href="mailto:1502697204@qq.com?subject=%E7%94%B3%E8%AF%B7%E5%BC%80%E9%80%9A%E6%96%87%E8%AF%AD%E8%B4%A6%E5%8F%B7">发邮件申请开通</a>
-        <button class="lm-code-btn" id="lm-copy-email" type="button">复制邮箱</button>
-      </div>
-    </div>
-
-    <div class="lm-feedback" id="login-feedback" role="status" hidden></div>
-
-    <button class="lm-wx-btn" id="lm-wx-btn" type="button">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 4C5.36 4 2 6.84 2 10.35c0 2.02 1.12 3.82 2.86 4.98l-.72 2.16 2.52-1.26c.88.24 1.83.37 2.84.37.25 0 .5-.01.74-.03-.16-.52-.24-1.06-.24-1.62 0-3.15 2.91-5.7 6.5-5.7.29 0 .58.02.86.05C16.72 6.23 13.43 4 9.5 4zm-2.5 5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm5 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm4.5 2c-3.04 0-5.5 2.12-5.5 4.75S13.46 20.5 16.5 20.5c.78 0 1.52-.14 2.19-.39l2.06 1.03-.58-1.76C21.31 18.49 22 17.2 22 15.75 22 13.12 19.54 11 16.5 11zm-2 4c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm4 0c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z"/></svg>
-      <span>微信扫码登录</span>
-    </button>
-  </div>
-
-  <div class="lm-foot">
-    <button class="lm-demo-btn" id="lm-demo-btn" type="button">演示账号一键体验</button>
-    <a class="lm-ext-link" href="https://beta.wenyutext.site/login">前往云端工作台登录 ↗</a>
-  </div>
-</dialog>
-
-<script src="assets/index.js?v=15fa8456" defer></script>
+<script src="assets/index.js?v=8bf7d5eb" defer></script>
 </body>
 </html>
