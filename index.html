@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>文语 · 论文降AI率与降AIGC痕迹 · 保留原意与Word原排版</title>
-<meta name="description" content="文语专注中文论文降AI痕迹与学术表达优化，适配知网、维普、万方检测报告定位，保留专业术语与26类Word原排版格式，词级对比逐句确认导出。">
+<title>文语 · 论文降重与降AI率 · 保留学术逻辑与Word原排版</title>
+<meta name="description" content="让论文降重与降AI率更轻松。基于新一代自然语言处理技术，保留原有学术逻辑与专业术语，支持整篇 Word 上传与逐段实时改写。">
 <meta name="robots" content="index,follow">
 <meta name="msvalidate.01" content="AACB0423FD0FA300639E0EAE8C725946">
 <meta name="baidu-site-verification" content="codeva-nnCtOxFKHE">
@@ -12,18 +12,18 @@
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="canonical" href="https://wenyutext.site/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="文语 · 论文降AI率与降AIGC痕迹 · 保留原意与Word原排版">
-<meta property="og:description" content="告别机械降重与口语化跑偏，支持Word原排版写回与知网/维普/万方报告定位。">
+<meta property="og:title" content="文语 · 论文降重与降AI率 · 保留学术逻辑与Word原排版">
+<meta property="og:description" content="从检测到改写，一站式解决重复率与AIGC率难题，支持整篇Word上传与逐段实时改写。">
 <meta property="og:url" content="https://wenyutext.site/">
 <meta property="og:image" content="https://wenyutext.site/assets/workspace.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/index.css?v=54372a94">
+<link rel="stylesheet" href="assets/index.css?v=4fadb5ec">
 </head>
 <body id="top">
 
-<!-- 1. 顶部公告条 + 吸顶主导航栏 -->
+<!-- 1. 顶部公告条 + 吸顶导航栏 -->
 <div class="announce-bar" id="announce-bar" role="region" aria-label="站点公告">
-  <span class="announce-text">算法升级：深度优化知网、维普、万方适配下的学术降 AI 表达，全面支持 .docx 原排版保留导出</span>
+  <span class="announce-text">重大更新：降AI率算法已全面适配知网、维普、格子达最新检测标准</span>
   <button class="announce-close" id="announce-close" type="button" aria-label="关闭公告">×</button>
 </div>
 
@@ -35,9 +35,9 @@
     </a>
 
     <nav class="nav-links" aria-label="主导航">
-      <a href="#features">核心功能</a>
-      <a href="#scenarios">使用场景</a>
-      <a href="#guides">使用指南</a>
+      <a href="#features">降重/降AI</a>
+      <a href="#detect">查AI率</a>
+      <a href="#guides">使用教程</a>
       <a href="#contact">联系客服</a>
     </nav>
 
@@ -51,144 +51,163 @@
 <main>
   <!-- 2. 首屏 Hero 区 -->
   <section class="hero-section">
-    <div class="wrap-main hero-grid">
-      <div>
-        <h1 class="hero-h1">智能降低论文 AI 痕迹，保留原意与 Word 排版</h1>
-        <p class="hero-sub">告别机械同义词替换与口语化跑偏。适配知网、维普、万方等检测报告定位，重构严谨自然的学术表达，原位保留公式、脚注与文献上标。</p>
-        <div class="hero-cta-row">
-          <a class="btn-hero-primary" href="https://beta.wenyutext.site/login">立即免费体验</a>
-          <a class="btn-hero-secondary" href="#guides">查看使用教程</a>
-        </div>
-        <div class="hero-hook">
-          <span>支持整篇一键降 AI 与单段精修 · 本地<a href="tools.html">学术工具箱</a>免费直用 · 严守核心观点不变</span>
-        </div>
+    <div class="wrap-main">
+      <h1 class="hero-h1">让论文降重与降AI率更轻松</h1>
+      <p class="hero-sub">基于新一代自然语言处理技术，保留原有学术逻辑与专业术语，支持整篇 Word 上传与逐段实时改写。</p>
+      <div class="hero-cta-row">
+        <a class="btn-hero-primary" href="https://beta.wenyutext.site/login">立即免费体验</a>
+        <a class="btn-hero-secondary" href="#guides">查看使用教程</a>
+      </div>
+      <div class="hero-hook-wrap">
+        <span class="hero-hook">新用户注册即送 1,000 字降AI率 + 20,000 字查AI率体验额度</span>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-chrome">
-          <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span>beta.wenyutext.site · 词级对比与逐句审校工作台</span>
+      <!-- 原文 vs 优化后对比 UI 模拟卡片 -->
+      <div class="compare-preview" aria-label="原文与优化后效果对比示例">
+        <div class="compare-chrome">
+          <div class="chrome-left">
+            <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>工作台实时对比预览 · 学位论文摘要段落</span>
+          </div>
+          <span class="chrome-tag">合成示例对比</span>
         </div>
-        <img src="assets/workspace.png" alt="文语工作台词级对比与逐句审校界面">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="col-head">
+              <span class="col-title">原文（高疑似 / 高重复）</span>
+              <span class="pill-high">疑似度 78.4%</span>
+            </div>
+            <p class="compare-text"><span class="hl-red">随着人工智能技术的不断发展，</span>大语言模型在教育领域的应用日益广泛。<span class="hl-red">值得注意的是，</span>该方法<span class="hl-red">不仅显著提升了教学效率，而且在个性化学习方面发挥了重要作用。</span>基于 128 份问卷数据显示，满意度达到 86.5%[1]。</p>
+          </div>
+          <div class="compare-col">
+            <div class="col-head">
+              <span class="col-title">优化后（学术流畅表达）</span>
+              <span class="pill-low">疑似度 11.2% · 下降 67.2%</span>
+            </div>
+            <p class="compare-text">近年来大语言模型逐步进入教学实践。<span class="hl-green">现有实验表明，该工具在缩短备课耗时、支持分层辅导等环节表现突出。</span>统计 128 份回收问卷可见，受访者整体满意度为 86.5%[1]。</p>
+          </div>
+        </div>
+        <div class="compare-foot">
+          <span>保留数据：128 份、86.5%、引用 [1] 原位未变</span>
+          <span class="compare-delta">仅作界面示意，实际效果随原稿语料而异</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. 核心功能介绍区（3 列） -->
+  <!-- 3. 核心功能区（3 列卡片） -->
   <section class="section-white" id="features">
     <div class="wrap-main">
       <div class="sec-head">
         <h2 class="sec-title">核心功能</h2>
-        <p class="sec-desc">直击论文 AI 味重、语义改走样、导出乱排三大痛点</p>
+        <p class="sec-desc">从检测到改写，一站式解决重复率与AIGC率难题</p>
       </div>
 
       <div class="grid-3">
         <article class="feat-card">
           <div class="feat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </div>
-          <h3>深度语义去 AI 味</h3>
-          <p>剔除大模型高频过渡套话与模板句式，重构地道严谨的中文学术叙事节奏，拒绝生硬机翻感。</p>
+          <h3>智能降重</h3>
+          <p>深度重构句式与语序，保留文章原有结构与核心论点，快速降低重复率。</p>
         </article>
 
         <article class="feat-card">
           <div class="feat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
-          <h3>原排版零破坏写回</h3>
-          <p>自动锁定 26 类 Word 复杂结构，完整保留公式、目录、脚注、超链接与参考文献上标，导出即用。</p>
+          <h3>论文降AI率</h3>
+          <p>针对学术文本特征消除机器生成痕迹，支持中英文，有效适配主流检测平台。</p>
         </article>
 
-        <article class="feat-card">
+        <article class="feat-card" id="detect">
           <div class="feat-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </div>
-          <h3>严守原意与数据保真</h3>
-          <p>六重守卫自动核对实验数字、单位与否定限定词，绝不删改专业术语，也不会凭空编造引用文献。</p>
+          <h3>AIGC率检测</h3>
+          <p>快速定位高疑似度段落，提供逐段检测结果，方便针对性修改与复核。</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. 应用场景区（#F8FAFC，3 列） -->
+  <!-- 4. 应用场景区（3 列卡片） -->
   <section class="section-slate" id="scenarios">
     <div class="wrap-main">
       <div class="sec-head">
         <h2 class="sec-title">应用场景</h2>
-        <p class="sec-desc">覆盖高校毕业论文、核心期刊投稿与检测报告精修全流程</p>
       </div>
 
       <div class="grid-3">
         <article class="scene-card">
           <span class="scene-tag">毕业论文</span>
-          <h3>本硕博学位论文降 AI 冲刺</h3>
-          <p>查重已过却卡在 AIGC 检测红线？整篇 .docx 直接导入改写，完好保留目录、图表题注与上标编号。</p>
+          <h3>整篇 Word 上传降AI</h3>
+          <p>适合超标段落分散的长文档，上传 doc/docx 后一次拿回完整排版文档。</p>
         </article>
 
         <article class="scene-card">
-          <span class="scene-tag">期刊投稿</span>
-          <h3>期刊与职称论文学术润色</h3>
-          <p>清理初稿中易被编辑部系统识别的机械连接词与排比腔，让论文行文更符合导师与审稿人阅读习惯。</p>
+          <span class="scene-tag">局部精修</span>
+          <h3>逐段粘贴实时改写</h3>
+          <p>单次支持 2,000 字，适合集中在少数段落的超标内容，边改边对照原文。</p>
         </article>
 
         <article class="scene-card">
-          <span class="scene-tag">报告联动</span>
-          <h3>对照检测报告精准降痕</h3>
-          <p>支持导入知网、维普、万方导出的文本层 PDF/TXT 报告，高风险段落优先处理，低风险原文少动。</p>
+          <span class="scene-tag">多题材兼容</span>
+          <h3>学术期刊与文章润色</h3>
+          <p>支持超过 40 种文档分类，优化语法、语义与用词，提升行文流畅度。</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 5. 特色优势区（4 列 / 移动端 2x2） -->
+  <!-- 5. 特色优势区（4 列图标栏） -->
   <section class="section-white" id="advantages">
     <div class="wrap-main">
       <div class="sec-head">
-        <h2 class="sec-title">为什么选择我们</h2>
-        <p class="sec-desc">既要有效消除 AI 痕迹，更要守住学术严谨与文稿安全</p>
+        <h2 class="sec-title">特色优势</h2>
       </div>
 
       <div class="grid-4">
         <div class="adv-item">
           <div class="adv-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
           </div>
-          <h3>不口语化</h3>
-          <p>坚持学术书面语规范，只消除 AI 机械感而不把论文改成大白话。</p>
+          <h3>应用灵活</h3>
+          <p>支持整篇处理与分段改写，灵活应对不同字数与修改阶段。</p>
         </div>
 
         <div class="adv-item">
           <div class="adv-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
-          <h3>逐句可控</h3>
-          <p>红删绿增词级对比一目了然，支持原句与改写句按句混拼，终审全由你定。</p>
+          <h3>效果可靠</h3>
+          <p>兼顾语义通顺与表达简洁，降低重复与AI痕迹的同时保留专业度。</p>
         </div>
 
         <div class="adv-item">
           <div class="adv-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           </div>
-          <h3>格式无忧</h3>
-          <p>Word Run 级锚点原位映射技术，解决改写后加粗斜体与上标丢失的通病。</p>
+          <h3>技术领先</h3>
+          <p>基于 NLP 深度学习与大量人工纠错训练，持续迭代改写算法。</p>
         </div>
 
         <div class="adv-item">
           <div class="adv-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h3>安全加密</h3>
-          <p>稿件绝不收录、绝不用于训练大模型，默认 7 天自动清理且支持随时一键销毁。</p>
+          <h3>隐私安全</h3>
+          <p>严格保护用户上传文档，处理结果留存在个人记录中方便随时回溯。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. 资讯与使用教程区（左右 50% / 50%） -->
+  <!-- 6. 使用教程与资讯区（左右双栏列表） -->
   <section class="section-slate" id="guides">
     <div class="wrap-main">
       <div class="guides-bar">
-        <h2>使用指南与资讯</h2>
+        <h2>使用教程与资讯</h2>
         <a class="guides-more" href="notes.html">查看更多 →</a>
       </div>
 
@@ -198,57 +217,57 @@
           <div class="tut-list">
             <a class="tut-item" href="notes.html">
               <span class="tut-num">1</span>
-              <span class="tut-title">知网 / 维普 / 万方 AIGC 检测报告导入与高风险段定位</span>
-              <span class="item-date">2026-12-18</span>
+              <span class="tut-title">新用户赠送额度如何分配到初稿自查与定稿复核？</span>
+              <span class="item-date">2026-12-10</span>
             </a>
             <a class="tut-item" href="notes.html">
               <span class="tut-num">2</span>
-              <span class="tut-title">整篇一键降 AI 与逐句自由混拼审校操作指南</span>
-              <span class="item-date">2026-12-16</span>
+              <span class="tut-title">整篇 Word 上传降AIGC与逐段粘贴有什么区别？</span>
+              <span class="item-date">2026-12-09</span>
             </a>
             <a class="tut-item" href="notes.html">
               <span class="tut-num">3</span>
-              <span class="tut-title">导出保留 Word 原排版的完整稿与分段标注对照稿</span>
-              <span class="item-date">2026-12-14</span>
+              <span class="tut-title">同时拿到查重报告和AIGC报告，先处理哪一份？</span>
+              <span class="item-date">2026-12-08</span>
             </a>
-            <a class="tut-item" href="tools.html">
+            <a class="tut-item" href="notes.html">
               <span class="tut-num">4</span>
-              <span class="tut-title">免登录使用本地 AI 腔套话自查、词级 Diff 与标点体检</span>
-              <span class="item-date">2026-12-12</span>
+              <span class="tut-title">如何根据院系AIGC率上限对照报告判断修改进度？</span>
+              <span class="item-date">2026-12-07</span>
             </a>
           </div>
         </div>
 
         <div class="list-card">
-          <h3 class="list-card-title">最新资讯</h3>
+          <h3 class="list-card-title">行业资讯</h3>
           <div class="news-list">
-            <a class="news-item" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+            <a class="news-item" href="notes.html">
               <div class="news-top">
-                <span class="news-title">文语完成工信部 ICP 备案并正式切入国内云服务器</span>
+                <span class="news-title">降低AI率后查重率会升高吗？正确检测顺序解析</span>
                 <span class="item-date">2026-12-18</span>
               </div>
-              <p class="news-excerpt">湘ICP备2026063022号正式生效，国内 HTTPS 直连更快更稳，支持全天候审校导出。</p>
+              <p class="news-excerpt">梳理降重与降AI的先后搭配顺序，避免反复返工或无意增加文本重复度。</p>
             </a>
             <a class="news-item" href="notes.html">
               <div class="news-top">
-                <span class="news-title">论文降 AI 率怎么改才不口语化？学术重写守则梳理</span>
-                <span class="item-date">2026-12-17</span>
-              </div>
-              <p class="news-excerpt">拆解大模型高频过渡词与排比句特征，如何在消除机械感的同时保持严谨专业术语。</p>
-            </a>
-            <a class="news-item" href="https://beta.wenyutext.site/plans">
-              <div class="news-top">
-                <span class="news-title">工作台上线整篇连续视图导出与兑换码充值功能</span>
+                <span class="news-title">论文AIGC率显示0%后，定稿前还应核对哪些细节？</span>
                 <span class="item-date">2026-12-16</span>
               </div>
-              <p class="news-excerpt">支持一键整篇顺序降痕、全部采纳定稿，以及通过兑换码即时充入单段生成额度。</p>
+              <p class="news-excerpt">提交学院前建议重点复查数据单位、引用角标顺序、专业术语及段落衔接。</p>
             </a>
-            <a class="news-item" href="privacy.html">
+            <a class="news-item" href="notes.html">
               <div class="news-top">
-                <span class="news-title">为什么降 AI 后公式脚注容易乱？Run 级写回原理解析</span>
+                <span class="news-title">分段降重与全文一键改写的操作及返工成本对比</span>
                 <span class="item-date">2026-12-14</span>
               </div>
-              <p class="news-excerpt">详解 26 类 Word XML 结构保护机制，以及默认 7 天自动清理、不训模型隐私承诺。</p>
+              <p class="news-excerpt">结合超标段落集中程度选择整篇上传或逐段粘贴，兼顾效率与人工可控性。</p>
+            </a>
+            <a class="news-item" href="notes.html">
+              <div class="news-top">
+                <span class="news-title">主流检测平台算法更新后，如何合理规划修改时间？</span>
+                <span class="item-date">2026-12-12</span>
+              </div>
+              <p class="news-excerpt">预留定稿复核窗口，对照知网、维普、格子达等报告分批处理高疑似段落。</p>
             </a>
           </div>
         </div>
@@ -256,74 +275,65 @@
     </div>
   </section>
 
-  <!-- 7. 常见问题 FAQ（居中 800px，默认全部收起） -->
+  <!-- 7. 常见问题 FAQ 区（居中 800px，5 条默认收起） -->
   <section class="section-white" id="faq">
     <div class="faq-wrap">
       <div class="sec-head">
         <h2 class="sec-title">常见问题</h2>
-        <p class="sec-desc">点击问题标题展开详细解答</p>
       </div>
 
       <div class="faq-list" id="faq-list">
         <article class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false">
-            <span>降 AI 后文章会不会变得口语化，甚至改变论文原意？</span>
+            <span>Q1：论文AIGC率为0%是否正常？</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" hidden>不会盲目替换为口语词汇。系统在重构句式时保留学术书面语风格与核心专业术语，并通过六重保真守卫校验数字、单位、引用编号与否定限定词；你还可以用词级 Diff 对照逐句混拼，确保核心论点准确无误。</div>
+          <div class="faq-panel" hidden>正常。纯人工撰写的原创学术内容，或在经过充分人工审校改写后，部分检测平台确实会给出 0% 或极低疑似度结果；但不同检测平台模型与阈值不同，建议仍保留写作过程记录并人工核对全文。</div>
         </article>
 
         <article class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false">
-            <span>导出后的 Word 文档会打乱公式、目录、脚注或文献上标吗？</span>
+            <span>Q2：降AI率时单次提交有多少字数限制？</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" hidden>不会。系统内置 26 类 Word XML 结构只读锁，遇到 OMML 公式、目录域、脚注、尾注、修订与超链接会自动保护原文不写坏；普通正文段落中的加粗、斜体与参考文献上标按 Run 级原位映射还原。</div>
+          <div class="faq-panel" hidden>逐段粘贴模式单次建议在 2,000 字以内，便于边改边对照词级差异；若需处理长篇毕业论文，可直接在工作台上传完整 Word（.docx）文档，按段顺序批量优化并保留原排版导出。</div>
         </article>
 
         <article class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false">
-            <span>支持参照知网、维普、万方的检测报告来进行降 AI 吗？</span>
+            <span>Q3：改写后的文章会破坏原有专业术语和学术逻辑吗？</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" hidden>支持。你可以在工作台一并导入从检测平台导出的文本层 PDF 或 TXT 报告，系统会自动识别片段位置与高风险区域优先级，优先优化疑似度集中的段落，低风险段尽量少动。</div>
+          <div class="faq-panel" hidden>系统内置保真守卫与格式锁定机制，优先保护数字、计量单位、参考文献编号与否定限定词，尽量保留专业术语和原有学术逻辑；每段均提供原文与候选句词级对比，作者可逐句自由混拼定稿。</div>
         </article>
 
         <article class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false">
-            <span>没有买检测报告能直接用吗？改完后论文字数会大幅缩水吗？</span>
+            <span>Q4：降重和降AI率应该先做哪一步？</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" hidden>没有检测报告也能直接上传 .docx 原稿或粘贴文本做全篇或逐段改写。提示词约束贴近原文信息密度，不会为了凑改写幅度而删减关键论据或导致字数剧烈缩水。</div>
+          <div class="faq-panel" hidden>建议先做「降重」，把明显与文献重复的段落结构拉开，再针对 AIGC 疑似度偏高的段落做「降AI率」表达优化，最后定稿前再做一次复查，避免改完 AI 味后又把语句改回模板化表达。</div>
         </article>
 
         <article class="faq-item">
           <button class="faq-btn" type="button" aria-expanded="false">
-            <span>我的论文未答辩/未发表，上传处理安全吗？会被收录或拿去训模型吗？</span>
+            <span>Q5：支持英文论文的检测与降AI率吗？</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </button>
-          <div class="faq-panel" hidden>绝不收录、绝不用于大模型训练。处理过程按单段最小化传输，不对外公开任何用户文稿；上传与导出文件默认 7 天自动清理，你也可以在工作台「文稿历史」随时一键彻底销毁。</div>
-        </article>
-
-        <article class="faq-item">
-          <button class="faq-btn" type="button" aria-expanded="false">
-            <span>如何开通账号并充值使用？是否保证一定降到某个检测数值？</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel" hidden>点击页面底部客服邮箱即可联系开通账号或购买兑换码，在工作台「套餐」或「个人设置」输入兑换码秒到账。由于各检测平台算法随时更新且存在不确定性，本站不做固定百分比担保，请作者审校确认后提交。</div>
+          <div class="faq-panel" hidden>支持英文摘要及常规学术英文段落的表达优化与本地自查；但不同英文检测平台（如 Turnitin 等）判定标准独立，提交前请结合所在院校或期刊要求进行人工复核。</div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 8. 底部行动召唤区（Footer CTA） -->
+  <!-- 8. 底部转化横幅 -->
   <section class="footer-cta">
-    <h2>告别满篇 AI 味，保留学术原意与 Word 完美排版</h2>
-    <a class="cta-white-btn" href="https://beta.wenyutext.site/login">免费开始使用</a>
+    <h2>准备好开始优化你的论文了吗？</h2>
+    <a class="cta-white-btn" href="https://beta.wenyutext.site/login">免费注册领取额度</a>
   </section>
 </main>
 
-<!-- 页脚 -->
+<!-- 深色页脚 -->
 <footer class="site-footer" id="contact">
   <div class="wrap-main">
     <div class="footer-top">
@@ -332,63 +342,66 @@
           <span class="brand-mark">文</span>
           <span>文语 · WENYU</span>
         </div>
-        <p class="footer-intro">专注中文论文降 AI 痕迹与学术表达优化的审校工作台，不口语化、不乱排版、不收录稿件，审校确认后再原位写回导出。</p>
-        <div class="support-box">
-          <div class="qr-placeholder">客服<br>联系</div>
-          <div class="support-meta">
-            <small>账号开通 / 获取兑换码 / 售后反馈</small>
-            <span>邮箱：1502697204@qq.com</span>
-            <button class="copy-btn" id="copy-email-btn" type="button">复制</button>
-            <span class="copy-tip" id="copy-tip" aria-live="polite"></span>
+        <p class="footer-intro">一站式中文学术论文降重、降AI率与格式无损审校工作台。</p>
+        <div class="qr-row">
+          <div class="qr-card">
+            <div class="qr-box">客服<br>二维码</div>
+            <span>客服微信</span>
           </div>
+          <div class="qr-card">
+            <div class="qr-box">公众号<br>二维码</div>
+            <span>官方公众号</span>
+          </div>
+        </div>
+        <div class="footer-email-line">
+          <span>联系邮箱：1502697204@qq.com</span>
+          <button class="copy-btn" id="copy-email-btn" type="button">复制</button>
+          <span class="copy-tip" id="copy-tip" aria-live="polite"></span>
         </div>
       </div>
 
       <div class="footer-cols">
         <div class="footer-col">
-          <h4>产品与服务</h4>
-          <a href="#features">核心功能</a>
-          <a href="#scenarios">应用场景</a>
-          <a href="tools.html">本地实用工具箱</a>
-          <a href="https://beta.wenyutext.site/workspace">在线工作台</a>
+          <h4>产品功能</h4>
+          <a href="#features">智能降重</a>
+          <a href="#features">论文降AI率</a>
+          <a href="#detect">AIGC率检测</a>
         </div>
         <div class="footer-col">
-          <h4>帮助中心</h4>
-          <a href="notes.html">使用说明与限制</a>
+          <h4>使用帮助</h4>
           <a href="#guides">使用教程</a>
           <a href="#faq">常见问题</a>
-          <a href="https://beta.wenyutext.site/plans">套餐与兑换码</a>
+          <a href="#contact">联系客服</a>
         </div>
         <div class="footer-col">
-          <h4>关于与协议</h4>
-          <a href="terms.html">服务协议</a>
-          <a href="privacy.html">隐私与数据处理</a>
-          <a href="https://beta.wenyutext.site/operator">经营者信息</a>
-          <a href="https://beta.wenyutext.site/login">工作台登录</a>
+          <h4>关于平台</h4>
+          <a href="https://beta.wenyutext.site/operator">关于我们</a>
+          <a href="terms.html">服务条款</a>
+          <a href="privacy.html">隐私政策</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div>© 2026 文语 · wenyutext.site · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026063022号</a></div>
-      <div>AI 辅助修改需作者人工核对，不承诺任何第三方检测百分比，请在遵守学术规范的前提下使用</div>
+      <div>AI 辅助修改需作者人工核对，检测结果存在不确定性，请遵守学术规范使用</div>
     </div>
   </div>
 </footer>
 
-<!-- 9. 移动端专属底部固定栏 -->
+<!-- 9. 移动端底部固定导航栏 -->
 <nav class="mobile-tabbar" aria-label="移动端快捷导航">
   <a href="#top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
     <span>首页</span>
   </a>
   <a href="#features">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-    <span>核心功能</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>降重/降AI</span>
   </a>
-  <a href="#guides">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-    <span>指南</span>
+  <a href="#detect">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>查AI率</span>
   </a>
   <a href="https://beta.wenyutext.site/login">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
