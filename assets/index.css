@@ -162,7 +162,7 @@
   /* 2. 首屏 Hero 区（居中对称） */
   .hero-section{
     padding:80px 0;
-    background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);
+    background:radial-gradient(ellipse 80% 58% at 50% 0%,#EFF6FF 0%,rgba(248,250,252,.72) 55%,#FFFFFF 100%);
     border-bottom:1px solid var(--line);
     text-align:center;
   }
@@ -245,9 +245,9 @@
     margin:40px auto 0;
     max-width:960px;
     background:#FFFFFF;
-    border:1px solid var(--line);
+    border:1px solid #CBD5E1;
     border-radius:16px;
-    box-shadow:0 20px 44px -14px rgba(15,23,42,.12);
+    box-shadow:0 28px 60px -18px rgba(15,23,42,.14),0 4px 14px rgba(37,99,235,.06);
     overflow:hidden;
     text-align:left;
   }
@@ -408,6 +408,12 @@
     padding:28px 26px;
     box-shadow:0 4px 14px rgba(15,23,42,.03);
     min-width:0;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .scene-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px rgba(37,99,235,.08);
+    border-color:var(--blue-border);
   }
   .scene-tag{
     display:inline-block;
@@ -445,6 +451,13 @@
     background:var(--bg-slate);
     border:1px solid var(--line);
     min-width:0;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .adv-item:hover{
+    transform:translateY(-2px);
+    background:#FFFFFF;
+    border-color:var(--blue-border);
+    box-shadow:0 10px 24px rgba(37,99,235,.07);
   }
   .adv-icon{
     width:48px;
@@ -558,6 +571,7 @@
   }
   .item-date{
     font-family:var(--mono);
+    font-variant-numeric:tabular-nums;
     font-size:12px;
     color:var(--ink-muted);
     flex:none;
