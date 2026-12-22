@@ -1,10 +1,10 @@
 :root{
-    --purple:#7C3AED;
-    --purple-hover:#6D28D9;
-    --purple-deep:#5B21B6;
-    --purple-soft:#F3E8FF;
-    --purple-faq:#FAF5FF;
-    --purple-border:#DDD6FE;
+    --purple:#2563EB;
+    --purple-hover:#1D4ED8;
+    --purple-deep:#1E40AF;
+    --purple-soft:#EFF6FF;
+    --purple-faq:#F8FAFC;
+    --purple-border:#BFDBFE;
     --badge-yellow:#FACC15;
     --badge-yellow-border:#EAB308;
     --badge-yellow-ink:#1E1B4B;
@@ -14,7 +14,7 @@
   body{
     margin:0;
     min-height:100vh;
-    background:linear-gradient(180deg,#FBF8FF 0%,#F4ECFF 48%,#E2CCFF 100%);
+    background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 48%,#DBEAFE 100%);
     color:#111827;
     font-family:var(--sans);
     -webkit-font-smoothing:antialiased;
@@ -56,7 +56,7 @@
     width:34px;
     height:34px;
     border-radius:10px;
-    background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);
+    background:linear-gradient(135deg,#2563EB 0%,#1E40AF 100%);
     color:#FFFFFF;
     font-family:var(--serif);
     font-size:18px;
@@ -90,14 +90,14 @@
     border-radius:22px;
     background:rgba(255,255,255,.96);
     border:1px solid rgba(255,255,255,.85);
-    box-shadow:0 24px 60px rgba(91,33,182,.16);
+    box-shadow:0 24px 60px rgba(30,64,175,.16);
     overflow:hidden;
   }
 
-  /* 左侧紫色品牌与 Nano Banana 3 徽标展示区 */
+  /* 左侧科技蓝品牌与 Nano Banana 3 徽标展示区 */
   .showcase-col{
     padding:34px 30px;
-    background:linear-gradient(155deg,#4C1D95 0%,#6D28D9 52%,#7C3AED 100%);
+    background:linear-gradient(155deg,#1E3A8A 0%,#1D4ED8 52%,#2563EB 100%);
     color:#FFFFFF;
     display:flex;
     flex-direction:column;
@@ -151,14 +151,14 @@
     box-shadow:0 4px 12px rgba(15,23,42,.18);
   }
   .nb-feature-card strong{display:block;font-size:14px;font-weight:700;color:#FFFFFF}
-  .nb-feature-card span{display:block;font-size:12px;color:rgba(233,213,255,.9);margin-top:2px;line-height:1.45}
+  .nb-feature-card span{display:block;font-size:12px;color:rgba(219,234,254,.9);margin-top:2px;line-height:1.45}
 
   .showcase-foot{
     padding-top:14px;
     border-top:1px solid rgba(255,255,255,.18);
     font-family:var(--mono);
     font-size:12px;
-    color:rgba(233,213,255,.88);
+    color:rgba(219,234,254,.88);
   }
   .showcase-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .showcase-foot a:hover{color:#FFFFFF}
@@ -217,7 +217,7 @@
     color:#111827;
     outline:none;
   }
-  .input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
+  .input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 
   .pw-wrap{position:relative}
   .pw-wrap .input{padding-right:58px}
@@ -279,7 +279,7 @@
     font-size:15px;
     font-weight:700;
     cursor:pointer;
-    box-shadow:0 10px 22px -6px rgba(124,58,237,.45);
+    box-shadow:0 10px 22px -6px rgba(37,99,235,.45);
     transition:background .16s var(--ease);
   }
   .submit-btn:hover{background:var(--purple-hover)}

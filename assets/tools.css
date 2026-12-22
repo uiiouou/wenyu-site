@@ -1,11 +1,11 @@
 :root{
-    --purple:#7C3AED;
-    --purple-hover:#6D28D9;
-    --purple-deep:#5B21B6;
-    --purple-soft:#F3E8FF;
-    --purple-tint:#F5EEFF;
-    --purple-faq:#FAF5FF;
-    --purple-border:#DDD6FE;
+    --purple:#2563EB;
+    --purple-hover:#1D4ED8;
+    --purple-deep:#1E40AF;
+    --purple-soft:#EFF6FF;
+    --purple-tint:#DBEAFE;
+    --purple-faq:#F8FAFC;
+    --purple-border:#BFDBFE;
   }
   *{box-sizing:border-box}
   body{margin:0;background:#FFFFFF;color:#111827;font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -19,7 +19,7 @@
   .topbar-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#111827;font-weight:800;font-size:20px}
   .brand-link em{font-style:normal;color:var(--purple)}
-  .brand-square{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);color:#fff;font-family:var(--serif);font-size:18px;font-weight:700;display:grid;place-items:center}
+  .brand-square{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563EB 0%,#1E40AF 100%);color:#fff;font-family:var(--serif);font-size:18px;font-weight:700;display:grid;place-items:center}
   .nav-list{display:flex;align-items:center;gap:18px}
   .nav-link{padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:600;color:#4B5563;text-decoration:none}
   .nav-link:hover{color:var(--purple);background:var(--purple-faq)}
@@ -28,7 +28,7 @@
   .nav-cta:hover{background:var(--purple-hover)}
 
   .hero-strip{
-    background:linear-gradient(180deg,#FBF8FF 0%,#F4ECFF 52%,#EDE2FF 100%);
+    background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 52%,#EDE2FF 100%);
     padding:42px 0 36px;text-align:center;border-bottom:1px solid var(--purple-border);
   }
   .hero-strip h1{margin:0 0 10px;font-size:clamp(30px,4vw,44px);font-weight:800;color:#111827}
@@ -41,7 +41,7 @@
   .tools-main{padding:36px 0 64px;background:#fff}
   .tool-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px;padding:6px;border-radius:14px;background:#F3F4F6}
   .tool-tab{flex:1;min-width:170px;height:42px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:#4B5563;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s var(--ease)}
-  .tool-tab[aria-selected="true"]{background:#fff;color:var(--purple);box-shadow:0 2px 8px rgba(124,58,237,.12)}
+  .tool-tab[aria-selected="true"]{background:#fff;color:var(--purple);box-shadow:0 2px 8px rgba(37,99,235,.12)}
 
   .tool-panel{border:1px solid #E5E7EB;border-radius:18px;background:#fff;padding:24px;box-shadow:0 12px 32px rgba(15,23,42,.05)}
   .tool-panel[hidden]{display:none}
@@ -58,13 +58,13 @@
     width:100%;min-height:150px;padding:14px;border:1px solid #D1D5DB;border-radius:12px;
     font-family:var(--serif);font-size:15px;line-height:1.85;color:#111827;resize:vertical;outline:none;background:#FAFAFA;
   }
-  textarea.tool-input:focus{border-color:var(--purple);background:#fff;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+  textarea.tool-input:focus{border-color:var(--purple);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 
   .dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .field-label{display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px}
   .result-box{margin-top:18px;padding:16px;border-radius:12px;background:var(--purple-faq);border:1px solid var(--purple-border)}
   .result-title{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--purple-deep)}
-  .hint-item{padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #EDE9FE;margin-bottom:8px}
+  .hint-item{padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #EFF6FF;margin-bottom:8px}
   .hint-item:last-child{margin-bottom:0}
   .hint-badge{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--purple-soft);color:var(--purple);font-size:11.5px;font-weight:700;margin-right:6px}
   .hint-quote{font-family:var(--serif);font-size:13.5px;color:#1F2937;margin:6px 0 4px}

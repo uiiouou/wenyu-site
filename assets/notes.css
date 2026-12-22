@@ -1,18 +1,18 @@
-:root{--purple:#7C3AED;--purple-hover:#6D28D9;--purple-soft:#F3E8FF;--purple-faq:#FAF5FF;--purple-border:#DDD6FE}
+:root{--purple:#2563EB;--purple-hover:#1D4ED8;--purple-soft:#EFF6FF;--purple-faq:#F8FAFC;--purple-border:#BFDBFE}
   *{box-sizing:border-box}
   body{margin:0;background:#FFFFFF;color:#111827;font-family:var(--sans);-webkit-font-smoothing:antialiased}
   .topbar{position:sticky;top:0;z-index:50;height:70px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(221,214,254,.7)}
   .topbar-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#111827;font-weight:800;font-size:20px}
   .brand-link em{font-style:normal;color:var(--purple)}
-  .brand-square{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%);color:#fff;font-family:var(--serif);font-size:18px;font-weight:700;display:grid;place-items:center}
+  .brand-square{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2563EB 0%,#1E40AF 100%);color:#fff;font-family:var(--serif);font-size:18px;font-weight:700;display:grid;place-items:center}
   .nav-list{display:flex;align-items:center;gap:16px}
   .nav-link{padding:7px 12px;border-radius:8px;font-size:14.5px;font-weight:600;color:#4B5563;text-decoration:none}
   .nav-link:hover{color:var(--purple);background:var(--purple-faq)}
   .nav-link.is-active{color:var(--purple);background:var(--purple-soft)}
   .nav-cta{padding:8px 18px;border-radius:999px;background:var(--purple);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
 
-  .hero-band{background:linear-gradient(180deg,#FBF8FF 0%,#F4ECFF 100%);padding:40px 0 32px;border-bottom:1px solid var(--purple-border)}
+  .hero-band{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);padding:40px 0 32px;border-bottom:1px solid var(--purple-border)}
   .doc-wrap{max-width:860px;margin:0 auto;padding:0 24px}
   .hero-band h1{margin:0 0 8px;font-size:34px;font-weight:800;color:#111827}
   .meta{margin:0;font-size:13.5px;color:#6B7280}
