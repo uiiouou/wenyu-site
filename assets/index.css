@@ -86,9 +86,14 @@
   .tool-tile:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
   .tool-ico{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none}
 
-  /* 4. 背书灰度墙 */
+  /* 4. 支持文档与检测平台图标墙 */
   .logo-wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-  .logo-slot{height:58px;border-radius:10px;border:1px dashed #CBD5E1;background:#FFFFFF;color:#94A3B8;font-size:12.5px;font-weight:600;display:grid;place-items:center;filter:grayscale(1)}
+  .logo-slot{height:72px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink-body);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 2px 10px -6px rgba(15,23,42,.08);transition:border-color .15s ease,transform .15s ease,color .15s ease}
+  .logo-slot:hover{border-color:var(--blue-border);color:var(--blue);transform:translateY(-1px)}
+  .logo-badge{width:34px;height:34px;border-radius:9px;background:var(--bg-slate);border:1px solid var(--line);color:var(--ink-muted);display:grid;place-items:center;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:-.02em;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .logo-slot:hover .logo-badge{background:var(--blue-soft);border-color:var(--blue-border);color:var(--blue)}
+  .logo-badge.docx{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE}
+  .logo-badge.pdf{color:#334155;background:#F1F5F9;border-color:#CBD5E1}
 
   /* 5. 4 卡核心功能 */
   .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
