@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://wenyutext.site/">
 <meta property="og:image" content="https://wenyutext.site/assets/workspace.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/index.css?v=4ab81966">
+<link rel="stylesheet" href="assets/index.css?v=da021523">
 </head>
 <body id="top">
 
@@ -87,61 +87,31 @@
         </div>
       </div>
 
-      <!-- 右栏可试用交互卡片 -->
-      <div class="trial-card" aria-label="试用操作卡片">
-        <div class="top-tabs" role="tablist" aria-label="模式切换">
-          <button class="top-tab" type="button" role="tab" aria-selected="true" data-top="detect">AIGC检测</button>
-          <button class="top-tab" type="button" role="tab" aria-selected="false" data-top="deai">降AIGC</button>
+      <!-- 右栏工作台入口卡（不在首页直接摆核心表单） -->
+      <div class="entry-card" aria-label="工作台功能入口">
+        <div class="entry-head">
+          <div class="entry-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>进入独立工作台使用</span>
         </div>
-
-        <div class="sub-tabs" role="tablist" aria-label="输入方式">
-          <button class="sub-tab" type="button" role="tab" aria-selected="true" data-sub="text">段落</button>
-          <button class="sub-tab" type="button" role="tab" aria-selected="false" data-sub="file">文件</button>
-        </div>
-
-        <div id="pane-text">
-          <textarea class="trial-textarea" id="trial-text" placeholder="粘贴论文段落（建议 20–3000 字）"></textarea>
-        </div>
-
-        <div id="pane-file" hidden>
-          <div class="drop-grid">
-            <div class="dropzone" id="dz-report" role="button" tabindex="0">
-              <div>
-                <strong>① 检测报告 PDF（选填）</strong>
-                <span>拖拽 PDF 到此处，或点击进入工作台上传</span>
-              </div>
-              <span class="drop-state" id="dz-report-state">未选择</span>
-            </div>
-            <div class="dropzone" id="dz-docx" role="button" tabindex="0">
-              <div>
-                <strong>② 原文 .docx（必填，≤10MB，限 1 个）</strong>
-                <span>拖拽 .docx 到此处，或点击进入工作台上传</span>
-              </div>
-              <span class="drop-state" id="dz-docx-state">未选择</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pill-group" id="lang-group" hidden>
-          <span class="pill-label">语言</span>
-          <button class="cap" type="button" aria-pressed="true" data-lang="zh">中文</button>
-          <button class="cap" type="button" aria-pressed="false" data-lang="en">英文</button>
-        </div>
-
-        <div class="pill-group" id="plat-group">
-          <span class="pill-label">平台</span>
-          <button class="cap" type="button" aria-pressed="true" data-plat="cnki">知网</button>
-          <button class="cap" type="button" aria-pressed="false" data-plat="vip">维普</button>
-          <button class="cap" type="button" aria-pressed="false" data-plat="wanfang">万方</button>
-          <button class="cap" type="button" aria-pressed="false" data-plat="gezida">格子达</button>
-        </div>
-
-        <div class="trial-foot">
-          <div class="foot-left">
-            <button class="btn-mini" type="button" id="btn-clear">清空</button>
-            <button class="btn-mini" type="button" id="btn-upload">上传文档</button>
-          </div>
-          <button class="btn-primary" type="button" id="btn-submit" disabled>开始检测</button>
+        <a class="entry-row" href="https://beta.wenyutext.site/detect">
+          <div><strong>AIGC 检测</strong><span>整段连续正文直接行内标注，免费使用</span></div>
+          <span class="entry-arrow">→</span>
+        </a>
+        <a class="entry-row" href="https://beta.wenyutext.site/rewrite?mode=deai">
+          <div><strong>降 AIGC 率</strong><span>按句重构模板表达，保留数字与引用编号</span></div>
+          <span class="entry-arrow">→</span>
+        </a>
+        <a class="entry-row" href="https://beta.wenyutext.site/rewrite?mode=rewrite">
+          <div><strong>智能降重</strong><span>调整句式与语序，保留原有专业术语</span></div>
+          <span class="entry-arrow">→</span>
+        </a>
+        <a class="entry-row" href="https://beta.wenyutext.site/upload">
+          <div><strong>Word 文档处理</strong><span>上传 .docx 批量优化并原排版导出</span></div>
+          <span class="entry-arrow">→</span>
+        </a>
+        <div class="entry-foot">
+          <span>支持知网 / 维普 / 万方 / 格子达</span>
+          <a href="https://beta.wenyutext.site/home">进入工作台 →</a>
         </div>
       </div>
     </div>
@@ -293,6 +263,6 @@
   <a class="toast-login" href="https://beta.wenyutext.site/login">去登录 →</a>
 </div>
 
-<script src="assets/index.js?v=04e5bd38" defer></script>
+<script src="assets/index.js?v=37c7a441" defer></script>
 </body>
 </html>
