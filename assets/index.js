@@ -1,36 +1,62 @@
-(function(){
+(function () {
   'use strict';
-  var toastTimer = null;
   var toastEl = document.getElementById('toast-top');
-  var toastMsg = document.getElementById('toast-msg');
-  function showToast(msg, showLogin){
-    if(!toastEl || !toastMsg) return;
-    toastMsg.textContent = msg;
-    var link = toastEl.querySelector('.toast-login');
-    if(link) link.hidden = !showLogin;
-    toastEl.hidden = false;
-    if(toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.hidden = true; }, 4000);
-  }
-
+  var toastTimer = null;
+  document.querySelectorAll('[data-soon]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!toastEl) return;
+      toastEl.textContent = b.getAttribute('data-soon') + ' 即将开放';
+      toastEl.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.hidden = true; }, 3500);
+    });
+  });
+  var bar = document.getElementById('announce-bar');
   var closeBtn = document.getElementById('announce-close');
-  if(closeBtn){
-    closeBtn.addEventListener('click', function(){
-      document.getElementById('announce-bar').hidden = true;
+  if (bar && closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      bar.hidden = true;
     });
   }
 
-  document.querySelectorAll('[data-soon]').forEach(function(b){
-    b.addEventListener('click', function(){ showToast(b.getAttribute('data-soon') + ' 即将开放', false); });
-  });
-
-  document.querySelectorAll('.faq-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var panel = btn.nextElementSibling;
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      btn.querySelector('span:last-child').textContent = open ? '+' : '−';
-      panel.hidden = open;
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector('.faq-btn');
+    var panel = item.querySelector('.faq-panel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', function () {
+      var nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+      faqItems.forEach(function (other) {
+        var b = other.querySelector('.faq-btn');
+        var p = other.querySelector('.faq-panel');
+        if (b && p) {
+          b.setAttribute('aria-expanded', 'false');
+          p.hidden = true;
+        }
+        other.classList.remove('is-open');
+      });
+      if (nextOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        item.classList.add('is-open');
+      }
     });
   });
+
+  var copyBtn = document.getElementById('copy-email-btn');
+  var copyTip = document.getElementById('copy-tip');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var email = '1502697204@qq.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          if (copyTip) copyTip.textContent = '已复制';
+        }).catch(function () {
+          if (copyTip) copyTip.textContent = email;
+        });
+      } else if (copyTip) {
+        copyTip.textContent = email;
+      }
+    });
+  }
 })();
