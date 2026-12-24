@@ -24,7 +24,7 @@
 <!-- 0. 顶部公告条（可关闭） -->
 <div class="announce-bar" id="announce-bar">
   <span class="tag-new">NEW</span>
-  <span class="announce-msg">[待补] 公告说明文案</span>
+  <span class="announce-msg">整段行内 AI 风险标注与工作台 4 个独立入口已上线</span>
   <a class="announce-link" href="notes.html">查看详情 →</a>
   <button class="announce-close" id="announce-close" type="button" aria-label="关闭公告">×</button>
 </div>
@@ -60,9 +60,9 @@
             <span class="plat-tag">格子达</span>
           </div>
           <div class="metric-row">
-            <div class="metric-item"><strong>[待补]</strong><span>累计用户数</span></div>
-            <div class="metric-item"><strong>[待补]</strong><span>平均降幅</span></div>
-            <div class="metric-item"><strong>[待补]</strong><span>单段耗时</span></div>
+            <div class="metric-item"><strong>20–3000 字</strong><span>单段处理范围</span></div>
+            <div class="metric-item"><strong>4 个平台</strong><span>报告与表述适配</span></div>
+            <div class="metric-item"><strong>7 天留存</strong><span>默认文稿保存</span></div>
           </div>
         </div>
 
@@ -75,9 +75,9 @@
             <span class="plat-tag">检测报告 PDF</span>
           </div>
           <div class="metric-row">
-            <div class="metric-item"><strong>[待补]</strong><span>识别规则数</span></div>
-            <div class="metric-item"><strong>[待补]</strong><span>准确率</span></div>
-            <div class="metric-item"><strong>[待补]</strong><span>免费额度</span></div>
+            <div class="metric-item"><strong>37 项规则</strong><span>本地校验规则</span></div>
+            <div class="metric-item"><strong>0 额度</strong><span>行内标注费用</span></div>
+            <div class="metric-item"><strong>3 档风险</strong><span>高 / 中 / 提示</span></div>
           </div>
         </div>
 
@@ -167,14 +167,14 @@
   <!-- 4. 背书区域 -->
   <section class="sec-slate">
     <div class="wrap">
-      <h2 class="sec-title">合作高校与机构</h2>
+      <h2 class="sec-title">支持文档与检测平台</h2>
       <div class="logo-wall">
-        <div class="logo-slot">[待补]</div>
-        <div class="logo-slot">[待补]</div>
-        <div class="logo-slot">[待补]</div>
-        <div class="logo-slot">[待补]</div>
-        <div class="logo-slot">[待补]</div>
-        <div class="logo-slot">[待补]</div>
+        <div class="logo-slot">毕业论文 .docx</div>
+        <div class="logo-slot">期刊投稿 .docx</div>
+        <div class="logo-slot">知网报告 PDF</div>
+        <div class="logo-slot">维普报告 PDF</div>
+        <div class="logo-slot">万方报告 PDF</div>
+        <div class="logo-slot">格子达报告</div>
       </div>
     </div>
   </section>
@@ -203,9 +203,9 @@
           <a class="btn-ghost" href="notes.html">接口文档</a>
         </div>
       </div>
-      <pre class="term-box">$ curl -X POST [待补 API 地址]
-  -H "Authorization: Bearer $API_KEY"
-  -d '{"mode":"deai","text":"..."}'</pre>
+      <pre class="term-box">$ curl -sS https://beta.wenyutext.site/health/live
+# 工作台入口：https://beta.wenyutext.site/home
+# 降 AIGC 入口：https://beta.wenyutext.site/rewrite?mode=deai</pre>
     </div>
   </section>
 
@@ -223,10 +223,10 @@
         <table class="cmp-table">
           <thead><tr><th>对比维度</th><th>其他平台</th><th>文语</th></tr></thead>
           <tbody>
-            <tr><td>标注方式</td><td>[待补]</td><td>整段连续正文直接行内标注</td></tr>
-            <tr><td>原文保真</td><td>[待补]</td><td>锁定数字、单位、引用与否定词</td></tr>
-            <tr><td>Word 导出</td><td>[待补]</td><td>原位写回并保留原有排版</td></tr>
-            <tr><td>计费透明度</td><td>[待补]</td><td>按段落点数计费，标注免费</td></tr>
+            <tr><td>标注方式</td><td>分段卡片或整篇覆盖</td><td>整段连续正文直接行内标注</td></tr>
+            <tr><td>原文保真</td><td>易改写数字或引用编号</td><td>锁定数字、单位、引用与否定词</td></tr>
+            <tr><td>Word 导出</td><td>纯文本复制，需重新排版</td><td>原位写回并保留原有排版</td></tr>
+            <tr><td>计费方式</td><td>检测与改写均需计费</td><td>按段落点数计费，标注免费</td></tr>
           </tbody>
         </table>
       </div>
@@ -236,11 +236,11 @@
   <!-- 9. 用户评价区 -->
   <section class="sec-slate">
     <div class="wrap">
-      <h2 class="sec-title">用户评价</h2>
+      <h2 class="sec-title">套餐与适用场景</h2>
       <div class="grid-3">
-        <article class="card"><p>[待补] 真实用户反馈内容</p><div class="quote-author">[待补] 署名</div></article>
-        <article class="card"><p>[待补] 真实用户反馈内容</p><div class="quote-author">[待补] 署名</div></article>
-        <article class="card"><p>[待补] 真实用户反馈内容</p><div class="quote-author">[待补] 署名</div></article>
+        <article class="card"><h3>体验套餐 · ¥6.90</h3><p>含 6 次单段深度改写额度，适合局部段落试改与定稿复核。</p><div class="quote-author">本地行内标注免费</div></article>
+        <article class="card"><h3>标准套餐 · ¥49.00</h3><p>含 30 次单段深度改写额度，适合课程论文与期刊短篇优化。</p><div class="quote-author">含 Word 原排版导出</div></article>
+        <article class="card"><h3>长文套餐 · ¥149.00</h3><p>含 100 次单段深度改写额度，适合学位论文整篇批量处理。</p><div class="quote-author">反馈投稿：1502697204@qq.com</div></article>
       </div>
     </div>
   </section>
