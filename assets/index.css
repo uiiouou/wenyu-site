@@ -520,6 +520,8 @@
     box-shadow:0 4px 14px rgba(15,23,42,.03);
     min-width:0;
     overflow:hidden;
+    display:flex;
+    flex-direction:column;
   }
   .list-card-title{
     margin:0 0 16px;
@@ -534,10 +536,12 @@
     grid-template-columns:minmax(0,1fr);
     gap:10px;
     min-width:0;
+    flex:1;
+    align-content:space-between;
   }
   .tut-item{
     display:flex;
-    align-items:center;
+    align-items:flex-start;
     gap:12px;
     padding:10px;
     border-radius:8px;
@@ -547,6 +551,9 @@
     max-width:100%;
     transition:background .15s ease;
   }
+  .tut-body{flex:1;min-width:0;display:grid;gap:4px}
+  .tut-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .tut-desc{margin:0;font-size:13px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tut-item:hover{background:var(--bg-slate);text-decoration:none}
   .tut-num{
     width:24px;
@@ -817,7 +824,7 @@
   .tier-compare-cta.member:hover{background:var(--blue-hover);text-decoration:none}
 
   /* 新增板块：快捷工具 / 平台图标墙 / 开放平台 / 对比表 / 套餐 */
-  .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .quick-tile{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink-strong);font-size:14.5px;font-weight:700;text-decoration:none;cursor:pointer;text-align:left;transition:border-color .15s ease,background .15s ease,color .15s ease}
   .quick-tile:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);text-decoration:none}
   .quick-ico{width:34px;height:34px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none;font-size:13px;font-weight:800}
@@ -842,8 +849,14 @@
   .price-card{background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-card);padding:26px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
   .price-card h3{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--ink-strong)}
   .price-card p{margin:0 0 12px;font-size:14px;color:var(--ink-muted)}
-  .price-num{font-size:32px;font-weight:800;color:var(--blue);margin:8px 0 12px;font-variant-numeric:tabular-nums}
+  .price-num{font-size:32px;font-weight:800;color:var(--blue);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+  .price-unit{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--blue-deep)}
   .price-note{font-size:12.5px;color:var(--ink-muted);font-weight:600}
+  .pricing-rules{margin-top:20px;padding:16px 20px;border-radius:12px;border:1px solid var(--blue-border);background:#FFFFFF;display:grid;gap:8px;font-size:13.5px;line-height:1.8;color:var(--ink-body)}
+  .pricing-rules p{margin:0}
+  .pricing-rules a{color:var(--blue);font-weight:600;text-decoration:none}
+  .pricing-rules a:hover{text-decoration:underline}
+  .footer-hours{margin:6px 0 0;font-size:12.5px;color:#94A3B8}
   .toast-top{position:fixed;top:76px;right:20px;z-index:100;background:#0F172A;color:#FFFFFF;padding:12px 18px;border-radius:10px;box-shadow:0 16px 36px -12px rgba(15,23,42,.35);font-size:13.5px}
   .toast-top[hidden]{display:none}
 
