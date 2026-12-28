@@ -31,13 +31,13 @@
 </section>
 
 <main class="doc">
-  <div class="notice">官网宣传站与本地实用工具箱为纯静态运行，不收集个人正文；动态审校工作台实行单段最小化发送，默认 7 天自动清理，绝不将文稿用于模型训练。</div>
+  <div class="notice">官网宣传站与本地实用工具箱为纯静态运行，不上传个人正文；动态审校工作台支持「邮箱 + 密码登录」与「邮箱 6 位验证码登录/注册」，原稿、候选与处理记录经 AES-256-GCM 加密保存，默认保留 7 天自动清理，支持随时手动删除，绝不将文稿用于模型训练。</div>
 
   <h2>1. 我们保存什么（动态工作台账户）</h2>
   <table>
     <tr><th>数据</th><th>内容</th><th>保存期限</th></tr>
-    <tr><td>账户</td><td>邮箱、密码的 scrypt 哈希、角色（或绑定的微信 OpenID）</td><td>账户存续期间；注销后删除</td></tr>
-    <tr><td>文稿</td><td>你上传的原稿文件与解析出的段落文本</td><td>默认 7 天，可随时主动删除</td></tr>
+    <tr><td>账户</td><td>注册邮箱、密码的 scrypt 哈希（支持邮箱密码与邮箱 6 位验证码登录/注册）</td><td>账户存续期间；注销后删除</td></tr>
+    <tr><td>文稿与处理记录</td><td>你上传的原稿文件、段落文本与处理记录（AES-256-GCM 加密落盘）</td><td>默认 7 天自动清理，可随时主动删除</td></tr>
     <tr><td>改写候选</td><td>模型返回的候选文本与保真检查结果</td><td>随文稿一起删除</td></tr>
     <tr><td>审核与导出</td><td>采纳/拒绝记录、导出快照与文件哈希</td><td>随文稿一起删除</td></tr>
     <tr><td>检测报告</td><td>报告解析出的数值（全篇、三区）、匹配状态</td><td>随文稿一起删除</td></tr>
@@ -67,8 +67,9 @@
 
   <h2>5. 联系与反馈</h2>
   <ul>
-    <li>运营者：个人开发者 · 站点 wenyutext.site · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026063022号</a></li>
-    <li>联系邮箱：<a href="mailto:1502697204@qq.com">1502697204@qq.com</a></li>
+    <li>运营主体：个人开发者 · 站点 wenyutext.site · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026063022号</a></li>
+    <li>客服 QQ：<strong>1502697204</strong>（备注「文语」，工作时间 1 小时内回复，非工作时间 24 小时内回复）</li>
+    <li>客服邮箱：<a href="mailto:1502697204@qq.com">1502697204@qq.com</a></li>
   </ul>
 
   <p class="back-p"><a href="index.html">← 返回首页</a> · <a href="notes.html">使用说明</a> · <a href="terms.html">服务协议</a></p>

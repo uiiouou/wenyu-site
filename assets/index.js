@@ -43,6 +43,23 @@
     });
   });
 
+  var copyQqBtn = document.getElementById('copy-qq-btn');
+  var copyQqTip = document.getElementById('copy-qq-tip');
+  if (copyQqBtn) {
+    copyQqBtn.addEventListener('click', function () {
+      var qq = '1502697204';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(qq).then(function () {
+          if (copyQqTip) copyQqTip.textContent = '已复制（添加请备注「文语」）';
+        }).catch(function () {
+          if (copyQqTip) copyQqTip.textContent = qq;
+        });
+      } else if (copyQqTip) {
+        copyQqTip.textContent = qq;
+      }
+    });
+  }
+
   var copyBtn = document.getElementById('copy-email-btn');
   var copyTip = document.getElementById('copy-tip');
   if (copyBtn) {
